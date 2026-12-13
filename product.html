@@ -4,128 +4,283 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Product · DecentAI</title>
-  <meta name="description" content="How DecentAI turns a request into work: the assistant proposes, the platform checks every call against the agent's declaration, your rules and the chat's trust, and the agent works in a sandbox of its own.">
-  <meta property="og:title" content="DecentAI: the product">
+  <meta name="description" content="How DecentAI works: spaces and sessions, agents and their levels, trust and requests, who may do what, resources, the trail, and the five nodes of the engine.">
+  <link rel="canonical" href="https://decentai.io/product">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DecentAI">
+  <meta property="og:title" content="Product · DecentAI">
+  <meta property="og:description" content="How DecentAI works: spaces and sessions, agents and their levels, trust and requests, who may do what, resources, the trail, and the five nodes of the engine.">
+  <meta property="og:url" content="https://decentai.io/product">
   <meta property="og:image" content="https://decentai.io/brand/decentai-og-1200x630.png">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="brand/decentai-mark-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="brand/decentai-mark-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the content</a>
   <header class="site-head">
-    <a class="site-brand" href="/" aria-label="DecentAI home">
-      <img class="site-logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="DecentAI">
-      <img class="site-logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="DecentAI">
-    </a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="product" aria-current="page">Product</a>
-      <a href="agents">Agents</a>
-      <a href="developers">Developers</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a class="btn" href="download">Get DecentAI</a>
-    </nav>
+    <div class="site-head__inner">
+      <a class="brand" href="/">
+        <img class="brand__mark" src="brand/decentai-mark-180.png" alt="" width="28" height="28">
+        <span class="brand__word">DecentAI</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="product" aria-current="page">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="about">About</a>
+      </nav>
+      <a class="btn btn--primary site-head__get" href="download">Get DecentAI</a>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero hero--page">
-      <div class="hero-ground" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <span class="kicker">Product</span>
-        <h1>Agents that work for you, under rules you set.</h1>
-        <p class="hero-lead">People ask an assistant for work in plain words. The assistant does it through agents your organization installed, and the platform checks every step.</p>
+      <div class="hero__inner">
+        <span class="label">Product</span>
+        <h1>How DecentAI does work for you.</h1>
+        <p class="lead">An assistant does work for you through agents: programs that read a mailbox, keep records, fill a document. Each agent's calls are held to what your space trusts it with, asked of you when they should be, and written on a trail.</p>
       </div>
     </section>
 
-    <section class="band">
-      <div class="band-head">
-        <span class="kicker">From a request to the work</span>
-        <h2>The model proposes; the platform decides.</h2>
-      </div>
-      <ol class="steps">
-        <li class="step"><span class="step-n">1</span><div><h3>You ask</h3><p>In a chat, typed or spoken. A schedule or another system, through a webhook, can start work too.</p></div></li>
-        <li class="step"><span class="step-n">2</span><div><h3>The assistant chooses</h3><p>The model picks which agent to call and with what. It authorizes nothing.</p></div></li>
-        <li class="step"><span class="step-n">3</span><div><h3>The platform checks</h3><p>The call must be one the agent declared, allowed by your organization's rules, and within the chat's trust. Above that trust, the person approves.</p></div></li>
-        <li class="step"><span class="step-n">4</span><div><h3>The agent works</h3><p>Its program runs in a sandbox, reads and keeps only what it declared, and the call goes on the audit trail.</p></div></li>
-      </ol>
-    </section>
-
-    <section class="band band--alt">
-      <div class="band-head">
-        <span class="kicker">What you control</span>
-        <h2>Every control is set before an agent runs.</h2>
-        <p>Enforced by the platform on every call. Nothing depends on the agent behaving well.</p>
-      </div>
-      <div class="pillars">
-        <article class="pillar"><h3>Which agents exist</h3><p>Administrators add the catalogs they trust and install one exact version after reading its declaration. Its files are checked against their digests, and it is started once with no network to prove it is what it says, before anyone uses it.</p></article>
-        <article class="pillar"><h3>Who may use what</h3><p>People belong to groups, and groups to policies. A rule allows, denies or asks, for people and for agents' actions alike. A denial always wins, and nothing is allowed by default.</p></article>
-        <article class="pillar"><h3>How far each action reaches</h3><p>Every action declares a level: reading, changing, wider changes, or acting outside the platform. One above the chat's trust waits for a person's approval, which can be remembered for that agent.</p></article>
-        <article class="pillar"><h3>Credentials and secrets</h3><p>Stored encrypted, never shown to the model. A secret reaches only an agent its record lists, during a call. For a connected account the agent gets a fresh access token, never the password.</p></article>
-        <article class="pillar"><h3>Where agents connect</h3><p>Only to the hosts an agent declared, or ones a person opened for a single call. Public addresses only, and never a site your organization blocked.</p></article>
-        <article class="pillar"><h3>The audit trail</h3><p>Every call, approval and refusal, by person and by time. Written by the platform, not the agent, and never edited.</p></article>
+    <section class="band band--alt" aria-labelledby="one-event">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">From a request to the work</span>
+          <h2 id="one-event">One event, from start to end.</h2>
+          <p>Work starts when a session gets an event: a member wrote, a schedule came due, or a webhook arrived. Each step below is itself an event, added to the session's stream as it happens.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>A member asks</h3><p>"Weather in Dubai?" arrives in the session. The api node gives it to the runtime that holds the session's tree.</p><span class="steps__who">api node, runtime</span></li>
+          <li><h3>The model proposes a call</h3><p>The session's model is given its events. Its output asks for a call of <code>forecast</code>, a function of the agent Weather.</p><span class="steps__who">runtime, model</span></li>
+          <li><h3>The runtime decides it</h3><p>The function's level is at or below the session's trust, so the call is made without asking. Above it, the call waits for a member who may approve.</p><span class="steps__who">runtime</span></li>
+          <li><h3>The agent runs</h3><p>The session's run of Weather starts on a sandbox, if it has none, and is sent the call. It connects to the weather service through the runtime.</p><span class="steps__who">sandbox, runtime</span></li>
+          <li><h3>The outcome is an event</h3><p>The model is given the call's outcome, and writes its answer for the members.</p><span class="steps__who">runtime, model</span></li>
+        </ol>
       </div>
     </section>
 
-    <section class="band">
-      <div class="band-head">
-        <span class="kicker">Every day</span>
-        <h2>What people and administrators use it for.</h2>
-      </div>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Chats</h3><p>An assistant in each chat, with its own agents, model and trust. Cards ask for an approval, a choice or a sign-in, right where the work is.</p></article>
-        <article class="pillar"><h3>Records you own</h3><p>Data, files and secrets agents keep for you, each with an owner and a list of the agents that may reach it. Shared or handed over by hand.</p></article>
-        <article class="pillar"><h3>Work that repeats</h3><p>Schedules run a chat's work on a cadence and report when there is something to say. Webhooks let another system start work, at a trust you cap.</p></article>
-        <article class="pillar"><h3>Notifications</h3><p>Web push, email, or addresses you choose, such as Slack or Teams. An organization can make them say only that something happened.</p></article>
-        <article class="pillar"><h3>Speech</h3><p>Dictate and listen, with speech models on your own machine or a model connection you choose. Off until you turn it on.</p></article>
-        <article class="pillar"><h3>The assistant's own tools</h3><p>Memories and skills the assistant keeps for a person, and the MCP servers they add, which an organization can turn off.</p></article>
-        <article class="pillar"><h3>Several organizations</h3><p>One installation can host several organizations, each kept apart, each able to hold its chats on runtimes of its own.</p></article>
-        <article class="pillar"><h3>Scripts and systems</h3><p>Everything the web client does is an API call. Scripts call it with an API key that expires.</p></article>
+    <section class="band" id="app" aria-labelledby="spaces">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Spaces and sessions</span>
+          <h2 id="spaces">Everything you work on is inside an organization.</h2>
+          <p>A <strong>space</strong> is where a team works with one assistant. A <strong>session</strong> is one piece of work in a space: you say what you need, and the assistant works on it with the space's agents. The sidebar is the same on every page of the web app.</p>
+        </div>
+        <figure class="figure">
+          <div class="app-drawing" role="img" aria-label="A drawing of the web app: the sidebar with the organization Acme and the space Sales, New session, Sessions, Requests, Memories, Schedules, Webhooks, the Resources group, the Activity group, Settings and Guide; beside it a session in which the Mail agent read a conversation and drafted three invitations, and three calls to send them wait for approval.">
+            <div class="app-drawing__side" aria-hidden="true">
+              <div class="app-drawing__brand">DecentAI</div>
+              <div class="app-drawing__switch"><small>Acme</small><b>Sales</b></div>
+              <div class="app-drawing__new">New session</div>
+              <div class="app-drawing__item is-on">Sessions</div>
+              <div class="app-drawing__item">Requests</div>
+              <div class="app-drawing__item">Memories</div>
+              <div class="app-drawing__item">Schedules</div>
+              <div class="app-drawing__item">Webhooks</div>
+              <div class="app-drawing__group">Resources</div>
+              <div class="app-drawing__item">Agents</div>
+              <div class="app-drawing__item">Files</div>
+              <div class="app-drawing__item">Records</div>
+              <div class="app-drawing__item">Secrets</div>
+              <div class="app-drawing__item">Model connections</div>
+              <div class="app-drawing__item">Speech</div>
+              <div class="app-drawing__item">Provider apps</div>
+              <div class="app-drawing__group">Activity</div>
+              <div class="app-drawing__item">Usage</div>
+              <div class="app-drawing__item">Trail</div>
+              <div class="app-drawing__item app-drawing__item--apart">Settings</div>
+              <div class="app-drawing__item">Guide</div>
+            </div>
+            <div class="app-drawing__main" aria-hidden="true">
+              <div class="app-drawing__title">Invite the customers</div>
+              <div class="bubble bubble--me">Invite the three customers on the list to Thursday's demo.</div>
+              <div class="call"><span class="dot"></span><span><b>Mail</b> · Read Conversation · level 0 · done</span></div>
+              <div class="call"><span class="dot"></span><span><b>Mail</b> · Draft New Message · level 1 · 3 calls · done</span></div>
+              <div class="bubble">I drafted the three invitations. Sending them waits for your yes.</div>
+              <div class="call call--wait"><span class="dot dot--wait"></span><span><b>Mail</b> · Send Draft · level 3 · 3 calls</span><span>Waits</span></div>
+              <div><span class="fake-btn fake-btn--on">Approve all</span> <span class="fake-btn">Refuse</span></div>
+            </div>
+          </div>
+          <figcaption>A drawing of the web app's layout, not a screenshot. The names are the Guide's own.</figcaption>
+        </figure>
+
+        <h3 class="sub">A tree of sessions</h3>
+        <p class="sub-note">A session can start others under itself. The root is the one a member started; each session under it has its own assistant, and says things to the others.</p>
+        <ul class="tree" aria-label="An example tree of sessions in the space Sales">
+          <li><span class="tree__name">Quarter close</span><span class="tree__note">a root: Omar started it</span>
+            <ul>
+              <li><span class="tree__name">Check the invoices</span><span class="tree__note">started by Quarter close</span>
+                <ul><li><span class="tree__name">Ask the supplier</span><span class="tree__note">started by Check the invoices</span></li></ul>
+              </li>
+              <li><span class="tree__name">Draft the summary</span><span class="tree__note">started by Quarter close</span></li>
+            </ul>
+          </li>
+          <li><span class="tree__name">Customer questions</span><span class="tree__note">another root</span></li>
+        </ul>
+
+        <h3 class="sub">What a space has</h3>
+        <div class="grid">
+          <article class="card"><h3>Members</h3><p>The space's owners add members from the organization, take them off, and say what each may change. Every member sees the sessions and says things in them, unless the space's rules say otherwise.</p></article>
+          <article class="card"><h3>Sessions</h3><p>Start one, follow it as it happens: what the assistant writes, each call to an agent, what an agent says it is doing, and an agent's screen when it shows one. Mark it done, stop it, or delete it.</p></article>
+          <article class="card"><h3>Memories</h3><p>What the assistant should keep in mind in the space: facts, preferences, how things are done. You can add, change, pin and delete them.</p></article>
+          <article class="card"><h3>Schedules</h3><p>Texts the space brings at a time, each into a session: every so often, at times written as a cron line, or once. A schedule can be paused.</p></article>
+          <article class="card"><h3>Webhooks</h3><p>Addresses other services post events to, each into a session. A webhook's secret is shown once; a post proves it holds it, by the secret or by a signature.</p></article>
+          <article class="card"><h3>Stop everything</h3><p>Stops every session in the space at once, with every run. No schedule or webhook starts one until the stop is removed, and removing it wakes nothing.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="band band--alt">
-      <div class="band-head">
-        <span class="kicker">Built to be checked</span>
-        <h2>Small parts, each doing one thing.</h2>
-        <p>Every call between them is HTTPS with mutual TLS, by certificates from your deployment's own roots.</p>
+    <section class="band band--alt" aria-labelledby="trust">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Trust and requests</span>
+          <h2 id="trust">Which calls happen without asking.</h2>
+          <p>Every function of an agent has a level. A space's trust compares with it. The organization sets trust for every space, a space may set its own, and so may one session.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">The trust a space or a session can be given</caption>
+            <thead><tr><th scope="col">Trust</th><th scope="col">Calls made without asking</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">None</th><td>none: every call waits for a member's yes</td></tr>
+              <tr><th scope="row"><span class="level">0</span></th><td>those that only read</td></tr>
+              <tr><th scope="row"><span class="level">1</span></th><td>also those that keep something in the space</td></tr>
+              <tr><th scope="row"><span class="level">2</span></th><td>also those that change something outside that can be undone</td></tr>
+              <tr><th scope="row"><span class="level">3</span></th><td>every call</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub">Requests</h3>
+        <div class="grid grid--wide">
+          <article class="card"><h3>A question</h3><p>An agent asks for something: a choice, a file, a secret, some words. It is answered in its card. Any member of the space may answer; a question that makes a secret needs a member whose roles allow it.</p></article>
+          <article class="card"><h3>A call to approve</h3><p>The space's trust doesn't let the call happen on its own. A member who may approve answers yes or no, call by call or all at once. A hundred calls of one function are one request, and a yes covers only the calls it named.</p></article>
+          <article class="card"><h3>Who answers</h3><p>The first answer wins. If one member is away, another answers and the work goes on. What still waits is told again every 12 hours.</p></article>
+        </div>
       </div>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>API server</h3><p>The platform's data and who may do what with it: people, agents, records, chats, settings and the trail. It runs no agent's code and calls no model.</p></article>
-        <article class="pillar"><h3>Runtime</h3><p>Holds the active chats: their agents' processes, the check on every call, the way out to the network, and the assistant that thinks in each. It keeps nothing.</p></article>
-        <article class="pillar"><h3>Sandbox</h3><p>Runs each agent's program in a jail of its own: its own files, its own network, its own memory limit. It knows programs, never chats.</p></article>
-        <article class="pillar"><h3>Issuer and speech</h3><p>The issuer certifies every other part. Speech turns voice to text and back with models on your machine.</p></article>
-      </div>
-      <p class="band-close">To see each part and why it is what it is, ask us for a demo at <a href="mailto:support@decentai.io">support@decentai.io</a>.</p>
     </section>
 
-    <section class="band band--cta">
-      <div class="cta-card">
-        <span class="kicker">Try it</span>
-        <h2>Run DecentAI on your own computer.</h2>
-        <p>Write to us for access or a demo. One command sets it up with Docker; add a model, add an agent catalog, and ask.</p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="download">Get DecentAI</a>
-          <a class="btn" href="agents">Browse the agents</a>
+    <section class="band" aria-labelledby="access">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Who may do what</span>
+          <h2 id="access">Roles in the organization, rules in a space.</h2>
+        </div>
+        <div class="grid grid--wide">
+          <article class="card"><h3>Roles</h3><p>A role says which requests a member may make in the organization. Administrator may do everything; Member works in spaces. A root user makes other roles, and a refusal wins over an allowance.</p></article>
+          <article class="card"><h3>A space's access policy</h3><p>Space roles and rules say who in the space may do what, and to which things. A rule allows or denies; the rule on the narrowest thing and the narrowest subject decides. Every refusal names the rule that made it.</p></article>
+          <article class="card"><h3>Private sessions</h3><p>A session can be private: only the members let in see it and speak in it. The space's owners see its name, and who is let in, and not what is said.</p></article>
+          <article class="card"><h3>Locked rules</h3><p>An organization gives every new space a starting policy, and may lock rules that no space overrides, its owners included.</p></article>
+          <article class="card"><h3>The assistant acts for its people</h3><p>A session's assistant, and the agents it calls, never show a member what that member may not see, and never do for a member what that member may not do.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt" aria-labelledby="resources">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Resources</span>
+          <h2 id="resources">Yours, and shared with your spaces.</h2>
+          <p>Each thing has its owners. An owner shares it with spaces, and may make others owners too. A connection or a source that has a key can share it so that an agent or a session uses the key without ever seeing it.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><h3>Agents</h3><p>The agents installed, and what your sources offer. An agent's page shows its functions and their levels, the kinds of records and secrets it uses, its samples and its versions.</p></article>
+          <article class="card"><h3>Files</h3><p>Uploaded by choosing or dropping them, and the files that sessions make.</p></article>
+          <article class="card"><h3>Records</h3><p>What agents keep: contacts, cases, invoices, whatever each agent's kinds are. Where an agent lets you, you add and change records yourself.</p></article>
+          <article class="card"><h3>Secrets</h3><p>What an agent signs in with: values you fill in, never shown again, or an account you connect by signing in at the provider.</p></article>
+          <article class="card"><h3>Model connections</h3><p>Where sessions' models are. Pick a provider and it fills in the rest; give its key; choose its models; check it.</p></article>
+          <article class="card"><h3>Speech</h3><p>What turns a recording into words and words into a voice, so a member can speak into a session and hear what was written.</p></article>
+          <article class="card"><h3>Provider apps</h3><p>An app registered at a provider, such as Google, that lets members connect their accounts.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="activity">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Activity and notifications</span>
+          <h2 id="activity">What happened, and what waits for you.</h2>
+        </div>
+        <div class="grid grid--wide">
+          <article class="card"><h3>Trail</h3><p>Every request that changes something, every refusal and every sign-in, with who asked and how it came out. A line keeps the person's name, and is never changed or removed. Each person sees their own lines; the organization's are for whoever may see them.</p></article>
+          <article class="card"><h3>Usage</h3><p>What models cost and what agents' runs took, by model, by agent and by day, for up to 31 days, and the hosts one agent's runs reached.</p></article>
+          <article class="card"><h3>Notifications</h3><p>You are told when something waits for you in a space: pushed to your browsers and phones, mailed when no device can be reached, or posted as JSON to an <code>https://</code> address. With <em>Say what happened</em> off, a notification only says that something waits.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt" id="engine" aria-labelledby="nodes">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">The engine</span>
+          <h2 id="nodes">Five kinds of node, each doing one kind of work.</h2>
+          <p>A node is a program with an identity of its own, proven by a certificate that the deployment's registrar signs. Nodes talk only by messages, over TLS 1.3, and each side checks that the other's certificate leads to one of the deployment's two roots.</p>
+        </div>
+        <p class="flow" aria-label="The path of a request: a browser, phone or program reaches a way in, then an edge, then an api node, then a runtime, then a sandbox">
+          <span>Browser, phone, program</span><span class="flow__arrow" aria-hidden="true">→</span><span>Way in</span><span class="flow__arrow" aria-hidden="true">→</span><span>Edge</span><span class="flow__arrow" aria-hidden="true">→</span><span>Api node</span><span class="flow__arrow" aria-hidden="true">→</span><span>Runtime</span><span class="flow__arrow" aria-hidden="true">→</span><span>Sandbox</span>
+        </p>
+        <div class="nodes">
+          <article class="node"><h3>registrar</h3><p>Keeps the register of nodes, signs their certificates, and tells nodes where the others are. A node it revokes is put out.</p></article>
+          <article class="node"><h3>api node</h3><p>Keeps everything that lasts, and is the only node a person reaches. It decides who may do what. It thinks nothing, and runs nothing.</p></article>
+          <article class="node"><h3>runtime</h3><p>Does the work of a tree of sessions: talks to the models, decides every call, and is a run's only way out to the network. It keeps nothing.</p></article>
+          <article class="node"><h3>sandbox</h3><p>Runs agents, each run in a jail of its own, with capped memory, CPU and processes, and no network unless its runtime gives it some.</p></article>
+          <article class="node"><h3>edge</h3><p>Runs the deployment's ways in, passes on what each exposes and refuses the rest, and serves the web app.</p></article>
+        </div>
+        <h3 class="sub">Ways in</h3>
+        <p class="sub-note">A root user sets each way at which the deployment is reached from outside, what it passes on (the web app, apps only, webhooks, or providers sending members back) and who may come in by it.</p>
+        <div class="grid">
+          <article class="card"><h3>A domain of your own</h3><p>For a host that the internet reaches.</p></article>
+          <article class="card"><h3>A relay</h3><p>For a host behind a router or a firewall, which nothing outside can reach.</p></article>
+          <article class="card"><h3>Tailscale</h3><p>For the members of one Tailscale network, or the internet through it.</p></article>
+          <article class="card"><h3>Cloudflare</h3><p>For a host that only calls out, with Cloudflare in front.</p></article>
+          <article class="card"><h3>ngrok</h3><p>The same, with ngrok in front.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="try">
+      <div class="band__inner">
+        <div class="cta">
+          <span class="label">Try it</span>
+          <h2 id="try">Run DecentAI yourself.</h2>
+          <p>Write to us for access or a demo. Then add a model connection, add a source of agents, install the agents you need, and start a session.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="download">Get DecentAI</a>
+            <a class="btn" href="agents">Browse the agents</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <span>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software; its agents are open source under Apache-2.0.</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a href="mailto:support@decentai.io">Security</a>
-      <a href="about">About</a>
-      <a href="privacy">Privacy</a>
-      <a href="support">Support</a>
-      <a href="mailto:support@decentai.io">Contact</a>
-    </nav>
+    <div class="site-foot__inner">
+      <a href="/" aria-label="DecentAI home">
+        <img class="site-foot__logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="" width="118" height="32">
+        <img class="site-foot__logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="" width="118" height="32">
+      </a>
+      <nav aria-label="Footer">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="download">Get DecentAI</a>
+        <a href="about">About</a>
+        <a href="support">Support</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="delete-account">Delete your account</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source code</a>
+        <a href="mailto:support@decentai.io">support@decentai.io</a>
+      </nav>
+      <p>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software, available on request; its agents are open source under Apache-2.0.</p>
+    </div>
   </footer>
 </body>
 </html>

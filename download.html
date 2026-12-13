@@ -4,125 +4,143 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get DecentAI · DecentAI</title>
-  <meta name="description" content="Get DecentAI: what it runs on, and how to request access or a demo. It runs on your own computer or your organization's own infrastructure. The agents are open source.">
-  <meta property="og:title" content="Get DecentAI">
+  <meta name="description" content="Get DecentAI: what it runs on, how to request access, and the web, phone and desktop apps. DecentAI is available on request and runs on your own infrastructure.">
+  <link rel="canonical" href="https://decentai.io/download">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DecentAI">
+  <meta property="og:title" content="Get DecentAI · DecentAI">
+  <meta property="og:description" content="Get DecentAI: what it runs on, how to request access, and the web, phone and desktop apps. DecentAI is available on request and runs on your own infrastructure.">
+  <meta property="og:url" content="https://decentai.io/download">
   <meta property="og:image" content="https://decentai.io/brand/decentai-og-1200x630.png">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="brand/decentai-mark-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="brand/decentai-mark-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the content</a>
   <header class="site-head">
-    <a class="site-brand" href="/" aria-label="DecentAI home">
-      <img class="site-logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="DecentAI">
-      <img class="site-logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="DecentAI">
-    </a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="product">Product</a>
-      <a href="agents">Agents</a>
-      <a href="developers">Developers</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a class="btn" href="download" aria-current="page">Get DecentAI</a>
-    </nav>
+    <div class="site-head__inner">
+      <a class="brand" href="/">
+        <img class="brand__mark" src="brand/decentai-mark-180.png" alt="" width="28" height="28">
+        <span class="brand__word">DecentAI</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="about">About</a>
+      </nav>
+      <a class="btn btn--primary site-head__get" href="download" aria-current="page">Get DecentAI</a>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero hero--page">
-      <div class="hero-ground" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <span class="kicker">Get DecentAI</span>
+      <div class="hero__inner">
+        <span class="label">Get DecentAI</span>
         <h1>Get DecentAI.</h1>
-        <p class="hero-lead">DecentAI is available on request. It runs where you run it, on your own computer or your organization's own infrastructure; we host nothing, and nothing about your data passes through us.</p>
-        <div class="hero-actions">
+        <p class="lead">DecentAI is available on request. It runs where you run it, on your own computer or your organization's own infrastructure. We host nothing.</p>
+        <div class="actions">
           <a class="btn btn--primary btn--lg" href="mailto:support@decentai.io">Request access</a>
-          <a class="btn btn--lg" href="product">See how it works</a>
+          <a class="btn btn--lg" href="product">How it works</a>
         </div>
       </div>
     </section>
 
-    <section class="band" id="platform">
-      <div class="band-head">
-        <span class="kicker">What it runs on</span>
-        <h2>Your computer, or your own servers.</h2>
-        <p>DecentAI runs with Docker and Compose, on Windows, macOS or Linux.</p>
-      </div>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>The platform</h3><p>People, agents, records and chats, the sandbox agents run in, and the audit trail. On one computer, served to it only, or on your servers or cloud account. One installation can serve several organizations, each kept apart.</p></article>
-        <article class="pillar"><h3>The web client</h3><p>The app people use in a browser. Static files, served beside the platform or from any host you choose.</p></article>
-        <article class="pillar"><h3>Your AI model</h3><p>One of over two hundred providers, or a model you host yourself. You hold the keys.</p></article>
-        <article class="pillar"><h3>Agents</h3><p>None at first. You add the ones you need from catalogs, each after reading what it declares.</p><p class="pillar-links"><a href="#agents">The public catalogs</a></p></article>
-      </div>
-    </section>
-
-    <section class="band band--alt" id="access">
-      <div class="band-head">
-        <span class="kicker">Request access</span>
-        <h2>Write to us.</h2>
-        <p>We grant access case by case.</p>
-      </div>
-      <ol class="steps">
-        <li class="step"><span class="step-n">1</span><div><h3>Tell us who you are</h3><p>Write to <a href="mailto:support@decentai.io">support@decentai.io</a> with your organization and what you'd like to do with DecentAI.</p></div></li>
-        <li class="step"><span class="step-n">2</span><div><h3>We answer</h3><p>Within a few working days, with access to the platform and its web client, or a time for a demo.</p></div></li>
-        <li class="step"><span class="step-n">3</span><div><h3>Run it yourself</h3><p>One command sets DecentAI up with Docker and generates every password and key. Then add a model and the agents you need.</p></div></li>
-      </ol>
-      <div class="hero-actions actions-start">
-        <a class="btn btn--primary" href="mailto:support@decentai.io">Request access</a>
+    <section class="band band--alt" id="platform" aria-labelledby="runs">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">What it runs on</span>
+          <h2 id="runs">One host, or many.</h2>
+          <p>A deployment is made of nodes, and each node is a container. All five kinds can run on one host, or be spread over many.</p>
+        </div>
+        <div class="grid grid--wide">
+          <article class="card"><h3>The nodes</h3><p>A registrar, api nodes, runtimes, sandboxes and edges. Several api nodes may share one database and one file store, more sessions need only more runtimes, and several edges may run the same ways in.</p><p class="card__links"><a href="product#engine">What each node does</a></p></article>
+          <article class="card"><h3>Its roots</h3><p>Two key pairs, a primary and a backup, that the operator keeps outside the deployment. Every node's certificate leads to one of them.</p></article>
+          <article class="card"><h3>Your models</h3><p>Model connections to the providers you choose, or to an address of your own. You hold the keys.</p></article>
+          <article class="card"><h3>Agents</h3><p>None at first. A member adds sources and installs the agents a space needs, each after reading what it would be allowed.</p><p class="card__links"><a href="agents#add">The public sources</a></p></article>
+        </div>
       </div>
     </section>
 
-    <section class="band" id="agents">
-      <div class="band-head">
-        <span class="kicker">Agents</span>
-        <h2>Open source, for everyone.</h2>
-        <p>The project's agents are under Apache-2.0, in two public catalogs. In DecentAI, open <strong>Agents</strong>, then <strong>Marketplace</strong>, and add a source with either address. No credential is needed.</p>
-      </div>
-      <pre class="code">https://raw.githubusercontent.com/decentai-io/decentai-official-agents/main/catalog/catalog.json</pre>
-      <pre class="code">https://raw.githubusercontent.com/decentai-io/decentai-browser-agent/main/catalog/catalog.json</pre>
-      <p class="band-text">The first is thirty-seven agents for mail, calendars, files, documents and records; the second, a real web browser. <a href="agents">What each one does</a>.</p>
-    </section>
-
-    <section class="band band--alt" id="apps">
-      <div class="band-head">
-        <span class="kicker">The apps</span>
-        <h2>On your desktop and your phone.</h2>
-        <p>Each app connects to a DecentAI server your organization runs, or one of your own.</p>
-      </div>
-      <div class="pillars kinds">
-        <article class="pillar"><span class="tag tag--soon">Coming soon</span><h3>Windows and macOS</h3><p>Connect to a DecentAI server, or run DecentAI on the computer itself, with Docker or Podman, in one window.</p></article>
-        <article class="pillar"><span class="tag tag--soon">Coming soon</span><h3>iPhone</h3><p>Chats, approvals and notifications, with dictation on the phone itself. On the App Store.</p></article>
-        <article class="pillar"><span class="tag tag--soon">Coming soon</span><h3>Android</h3><p>The same for Android phones. On Google Play.</p></article>
+    <section class="band" id="access" aria-labelledby="access-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Request access</span>
+          <h2 id="access-title">Write to us.</h2>
+          <p>We grant access case by case.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Tell us who you are</h3><p>Write to <a href="mailto:support@decentai.io">support@decentai.io</a> with your organization and what you'd like to do with DecentAI.</p></li>
+          <li><h3>We answer</h3><p>Within a few working days, with access to the engine and its apps, or a time for a demo.</p></li>
+          <li><h3>Run it yourself</h3><p>Start the nodes and set the ways in. A root user makes the organizations and adds their users.</p></li>
+          <li><h3>Start working</h3><p>Make a space, add a model connection and a source of agents, install the agents you need, and start a session.</p></li>
+        </ol>
+        <div class="actions actions--after">
+          <a class="btn btn--primary" href="mailto:support@decentai.io">Request access</a>
+        </div>
       </div>
     </section>
 
-    <section class="band band--cta">
-      <div class="cta-card">
-        <span class="kicker">Not sure yet?</span>
-        <h2>Ask us anything.</h2>
-        <p>Whether DecentAI fits your work, what it would take to run, or how an agent for your own systems would look. Write to us.</p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="mailto:support@decentai.io">Write to us</a>
-          <a class="btn" href="support">Support</a>
+    <section class="band band--alt" id="apps" aria-labelledby="apps-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">The apps</span>
+          <h2 id="apps-title">In a browser, on your phone and on your desktop.</h2>
+          <p>Each app connects to a DecentAI engine that your organization runs, or one of your own.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="tag">With the engine</span><h3>The web app</h3><p>Served by the deployment's edge, at each way in that exposes it.</p></article>
+          <article class="card"><span class="tag">Available</span><h3>iPhone</h3><p>The DecentAI app for iPhone.</p><p class="card__links"><a href="https://apps.apple.com/app/id6825692622">On the App Store</a></p></article>
+          <article class="card"><span class="tag">Available</span><h3>Android</h3><p>The DecentAI app for Android phones.</p><p class="card__links"><a href="https://play.google.com/store/apps/details?id=io.decentai.app">On Google Play</a></p></article>
+          <article class="card"><span class="tag">Free</span><h3>Windows and macOS</h3><p>The DecentAI desktop app is free. Write to us for it.</p><p class="card__links"><a href="mailto:support@decentai.io">support@decentai.io</a></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="ask">
+      <div class="band__inner">
+        <div class="cta">
+          <span class="label">Not sure yet?</span>
+          <h2 id="ask">Ask us anything.</h2>
+          <p>Whether DecentAI fits your work, what it would take to run, or how an agent for your own systems would look. Write to us.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="mailto:support@decentai.io">Write to us</a>
+            <a class="btn" href="support">Support</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <span>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software; its agents are open source under Apache-2.0.</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a href="mailto:support@decentai.io">Security</a>
-      <a href="about">About</a>
-      <a href="privacy">Privacy</a>
-      <a href="support">Support</a>
-      <a href="mailto:support@decentai.io">Contact</a>
-    </nav>
+    <div class="site-foot__inner">
+      <a href="/" aria-label="DecentAI home">
+        <img class="site-foot__logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="" width="118" height="32">
+        <img class="site-foot__logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="" width="118" height="32">
+      </a>
+      <nav aria-label="Footer">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="download">Get DecentAI</a>
+        <a href="about">About</a>
+        <a href="support">Support</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="delete-account">Delete your account</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source code</a>
+        <a href="mailto:support@decentai.io">support@decentai.io</a>
+      </nav>
+      <p>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software, available on request; its agents are open source under Apache-2.0.</p>
+    </div>
   </footer>
 </body>
 </html>

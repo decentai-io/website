@@ -4,112 +4,175 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Developers · DecentAI</title>
-  <meta name="description" content="Write a DecentAI agent in any language: a manifest and a program that speaks JSON messages on its standard input and output. The standard and the project's agents are open source; publish yours in a catalog of your own.">
-  <meta property="og:title" content="DecentAI for developers">
+  <meta name="description" content="Write a DecentAI agent in any language: a manifest, and a program that reads and writes JSON lines. Publish it in a source of your own, and call DecentAI from your code with an API key.">
+  <link rel="canonical" href="https://decentai.io/developers">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DecentAI">
+  <meta property="og:title" content="Developers · DecentAI">
+  <meta property="og:description" content="Write a DecentAI agent in any language: a manifest, and a program that reads and writes JSON lines. Publish it in a source of your own, and call DecentAI from your code with an API key.">
+  <meta property="og:url" content="https://decentai.io/developers">
   <meta property="og:image" content="https://decentai.io/brand/decentai-og-1200x630.png">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="brand/decentai-mark-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="brand/decentai-mark-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the content</a>
   <header class="site-head">
-    <a class="site-brand" href="/" aria-label="DecentAI home">
-      <img class="site-logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="DecentAI">
-      <img class="site-logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="DecentAI">
-    </a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="product">Product</a>
-      <a href="agents">Agents</a>
-      <a href="developers" aria-current="page">Developers</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a class="btn" href="download">Get DecentAI</a>
-    </nav>
+    <div class="site-head__inner">
+      <a class="brand" href="/">
+        <img class="brand__mark" src="brand/decentai-mark-180.png" alt="" width="28" height="28">
+        <span class="brand__word">DecentAI</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers" aria-current="page">Developers</a>
+        <a href="about">About</a>
+      </nav>
+      <a class="btn btn--primary site-head__get" href="download">Get DecentAI</a>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero hero--page">
-      <div class="hero-ground" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <span class="kicker">Developers</span>
+      <div class="hero__inner">
+        <span class="label">Developers</span>
         <h1>Write an agent in any language.</h1>
-        <p class="hero-lead">An agent is a manifest and a program. There is no SDK to learn: the standard is one document, and the platform supplies sign-in, storage, approvals, encryption and the audit trail around your code.</p>
-        <div class="hero-actions">
+        <p class="lead">An agent is a program and a manifest. The engine has no SDK: the standard is one public document. A run reads and writes JSON lines on its standard input and output, and passes files through a file proxy. The engine holds it to what its manifest says.</p>
+        <div class="actions">
           <a class="btn btn--primary btn--lg" href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Read the standard</a>
-          <a class="btn btn--lg" href="https://github.com/decentai-io/decentai-official-agents/tree/main/agents">See the agents</a>
+          <a class="btn btn--lg" href="https://github.com/decentai-io/decentai-official-agents/tree/main/agents">See the agents' code</a>
         </div>
       </div>
     </section>
 
-    <section class="band">
-      <div class="band-head">
-        <span class="kicker">What an agent is</span>
-        <h2>Two files' worth of contract.</h2>
-      </div>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>The manifest</h3><p>What the agent declares: each function with its inputs and outputs, its level and what it calls; the secrets, data and files it keeps; and the hosts it connects to. Reviewers read it, and the platform holds the program to it.</p></article>
-        <article class="pillar"><h3>The program</h3><p>Anything that reads and writes JSON messages, one per line, on its standard input and output: <code>ready</code>, <code>call</code>, <code>result</code>, <code>error</code>, <code>cancel</code> and <code>note</code>. Packed as a zip with <code>start</code> at its root, for x86_64 and aarch64.</p></article>
-        <article class="pillar"><h3>What it may call</h3><p>The platform's own functions: read and keep records, ask the chat's model, ask the person, and open a host for one call. Each one declared, each at its level.</p></article>
-        <article class="pillar"><h3>Where it runs</h3><p>In a sandbox process of its own, with its own home and network, reaching the hosts it declared through the platform's way out. A base with Python 3.12 is there if the program wants it.</p></article>
-      </div>
-    </section>
-
-    <section class="band band--alt">
-      <div class="band-head">
-        <span class="kicker">From idea to installed</span>
-        <h2>Write, test, publish, install.</h2>
-      </div>
-      <ol class="steps">
-        <li class="step"><span class="step-n">1</span><div><h3>Start from an example</h3><p>The project's agents are open source. Its Note agent shows every feature the platform enforces, and the standard ends with a checklist.</p></div></li>
-        <li class="step"><span class="step-n">2</span><div><h3>Test it as a process</h3><p>Run the program and speak to it in the standard's messages. The agents repository's tests show how, with every outside service a stand-in.</p></div></li>
-        <li class="step"><span class="step-n">3</span><div><h3>Publish a catalog</h3><p>One <code>catalog.json</code> at an address you choose, naming each version's files by their digests. A version never changes; a fix is a new version.</p></div></li>
-        <li class="step"><span class="step-n">4</span><div><h3>Install it</h3><p>An administrator adds your catalog as a source, private ones with a token, reviews the agent and installs it.</p></div></li>
-      </ol>
-      <div class="hero-actions actions-start">
-        <a class="btn btn--primary" href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md#10-publishing">Publishing a catalog</a>
-        <a class="btn" href="https://github.com/decentai-io/decentai-official-agents/tree/main/agents/note">The Note agent</a>
+    <section class="band band--alt" aria-labelledby="what">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">What an agent is</span>
+          <h2 id="what">A package, and the runs made from it.</h2>
+        </div>
+        <div class="grid grid--wide">
+          <article class="card"><h3>The manifest</h3><p><code>manifest.json</code> says what the agent is: its id, name and version; the bases it runs on and its start command; its functions, each with a level, a JSON Schema for its inputs and outputs, and a timeout; its kinds of records; and the hosts it connects to. Any field the standard doesn't name is refused.</p></article>
+          <article class="card"><h3>The package</h3><p>One zip, named by the SHA-256 digest of its bytes, with <code>manifest.json</code> and <code>app/</code> at its top and nothing else. One for each CPU architecture, <code>x86_64</code> and <code>arm64</code>. The base <code>python-3.14</code> holds Python 3.14 and a POSIX shell; anything else, the agent carries.</p></article>
+          <article class="card"><h3>A run</h3><p>A running copy of the agent. A session has at most one run of an agent, started by its first call and serving every call of that session. It has its own <code>/home</code>, erased when it ends, and the memory, CPU and processes its manifest asks for.</p></article>
+          <article class="card"><h3>The network</h3><p>A run connects only to the hosts in <code>network_hosts</code>, and to those a member adds in the agent's settings, through the network proxy. With none, it connects to nothing. It never reaches a private address, its host, or a cloud's metadata address.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="band">
-      <div class="band-head">
-        <span class="kicker">Beyond agents</span>
-        <h2>Call DecentAI from your own code.</h2>
-      </div>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>The API</h3><p>Every call is <code>POST /app</code> with an endpoint and its data, and an API key. Whatever a person can do in the web client, a script can do with their permissions.</p></article>
-        <article class="pillar"><h3>Webhooks</h3><p>Another system starts work in a chat, signed with its own secret, at a trust the organization caps.</p></article>
-        <article class="pillar"><h3>Security</h3><p>Found a problem in the platform or an agent? Report it privately to <a href="mailto:support@decentai.io">support@decentai.io</a>.</p></article>
+    <section class="band" aria-labelledby="lines">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">The lines</span>
+          <h2 id="lines">One JSON object a line, each way.</h2>
+          <p>A line is UTF-8, at most 128 KiB. Standard input carries the runtime's lines, standard output the run's; standard error is for the run's own logs.</p>
+        </div>
+        <pre class="code">in   {"call": 7, "function": "forecast", "inputs": {"city": "Doha"}}
+out  {"call": 7, "outputs": {"summary": "Sunny, 31°C"}}
+out  {"call": 7, "error": "No such city."}
+in   {"call": 7, "stop": true}
+
+out  {"ask": 1, "for": "records:read", "data": {"kind": "note", "id": "r-5c1e"}}
+in   {"ask": 1, "data": {"id": "r-5c1e", "keys": {…}, "values": {…}, "fields": […]}}</pre>
+        <h3 class="sub">What a run may ask for</h3>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">What a run may ask its runtime for</caption>
+            <thead><tr><th scope="col">Ask</th><th scope="col">Is</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>model</code></th><td>a text from the session's model, given no tools and nothing of any session</td></tr>
+              <tr><th scope="row"><code>tell</code></th><td>a text and files, kept in the session as the agent's</td></tr>
+              <tr><th scope="row"><code>question</code></th><td>a question for the members, with 1 to 50 fields; it may make a secret, or connect an account</td></tr>
+              <tr><th scope="row"><code>progress</code></th><td>one line on what it is doing, which passes and isn't kept</td></tr>
+              <tr><th scope="row"><code>screen</code></th><td>a picture for the session's screen; what a member does on it comes back as a line</td></tr>
+              <tr><th scope="row"><code>records:*</code></th><td><code>records:list</code>, <code>read</code>, <code>create</code>, <code>change</code> and <code>delete</code>: the records of its own agent's kinds, shared with its session's space</td></tr>
+              <tr><th scope="row"><code>wait</code></th><td>time to keep the run alive with no call open</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">A run makes no approval request. A step that needs a member's yes is a question, or a function of its own with a higher level.</p>
       </div>
     </section>
 
-    <section class="band band--alt" id="source">
-      <div class="band-head">
-        <span class="kicker">The source</span>
-        <h2>The agents are open source.</h2><p>The agents and the standard they follow are on GitHub under Apache-2.0: read them, run their tests, and start your own from them. The platform and its apps are proprietary; to run them, <a href="download">request access</a>.</p>
+    <section class="band band--alt" aria-labelledby="publish">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">From idea to installed</span>
+          <h2 id="publish">Write, test, publish, install.</h2>
+        </div>
+        <ol class="steps">
+          <li><h3>Start from an example</h3><p>The Note agent shows every feature the engine enforces, and the standard ends with a checklist.</p></li>
+          <li><h3>Test it as a process</h3><p>Run the program and speak to it in the standard's lines. The agents' repository runs each agent this way, against stand-ins of every service.</p></li>
+          <li><h3>Publish a source</h3><p>One address that answers a JSON object, <code>decentai-v1</code>, naming each version's packages by digest and size. A version never changes; a fix is a new version.</p></li>
+          <li><h3>Install it</h3><p>A member adds the address as a source, with a credential where it needs one, reviews the agent and installs it.</p></li>
+        </ol>
+        <div class="actions actions--after">
+          <a class="btn btn--primary" href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md#9-publishing">Publishing a source</a>
+          <a class="btn" href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md#11-writing-a-good-agent">Writing a good agent</a>
+          <a class="btn" href="https://github.com/decentai-io/decentai-official-agents/tree/main/agents/note">The Note agent</a>
+        </div>
       </div>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>decentai-official-agents</h3><p>The agent standard, the project's thirty-seven agents, their tests, and the catalog built from them.</p><p class="pillar-links"><a href="https://github.com/decentai-io/decentai-official-agents">Repository</a></p></article>
-        <article class="pillar"><h3>decentai-browser-agent</h3><p>The browser agent, with Chromium carried in its program, and its catalog.</p><p class="pillar-links"><a href="https://github.com/decentai-io/decentai-browser-agent">Repository</a></p></article>
+    </section>
+
+    <section class="band" aria-labelledby="api">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Beyond agents</span>
+          <h2 id="api">Call DecentAI from your own code.</h2>
+        </div>
+        <div class="grid grid--wide">
+          <article class="card"><h3>API keys</h3><p>A program signs in as you with a key, made under <em>Your account</em>: name it, choose how long it lasts, and copy it, since it is shown once. Every request is <code>POST /api</code> with an endpoint and its data, and the key in <code>Authorization: Bearer</code>.</p></article>
+          <article class="card"><h3>Webhooks</h3><p>Another program posts JSON to a webhook's address, with the webhook's secret or an HMAC-SHA256 signature made with it. Each arrival wakes a session of the space.</p></article>
+          <article class="card"><h3>Security</h3><p>Found a problem in the engine or an agent? Report it privately to <a href="mailto:support@decentai.io">support@decentai.io</a>.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt" id="source" aria-labelledby="source-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">The source code</span>
+          <h2 id="source-title">The agents are open source.</h2>
+          <p>The agents and the standard they follow are on GitHub under Apache-2.0: read them, run their tests, and start your own from them. The engine and its apps are proprietary; to run them, <a href="download">request access</a>.</p>
+        </div>
+        <div class="grid grid--wide">
+          <article class="card"><h3>decentai-official-agents</h3><p>The agent standard, the twenty agents and three examples, their tests, and the two sources built from them.</p><p class="card__links"><a href="https://github.com/decentai-io/decentai-official-agents">Repository</a></p></article>
+          <article class="card"><h3>decentai-browser-agent</h3><p>The Browser, with Chromium carried in its package, and its source.</p><p class="card__links"><a href="https://github.com/decentai-io/decentai-browser-agent">Repository</a></p></article>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <span>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software; its agents are open source under Apache-2.0.</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a href="mailto:support@decentai.io">Security</a>
-      <a href="about">About</a>
-      <a href="privacy">Privacy</a>
-      <a href="support">Support</a>
-      <a href="mailto:support@decentai.io">Contact</a>
-    </nav>
+    <div class="site-foot__inner">
+      <a href="/" aria-label="DecentAI home">
+        <img class="site-foot__logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="" width="118" height="32">
+        <img class="site-foot__logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="" width="118" height="32">
+      </a>
+      <nav aria-label="Footer">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="download">Get DecentAI</a>
+        <a href="about">About</a>
+        <a href="support">Support</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="delete-account">Delete your account</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source code</a>
+        <a href="mailto:support@decentai.io">support@decentai.io</a>
+      </nav>
+      <p>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software, available on request; its agents are open source under Apache-2.0.</p>
+    </div>
   </footer>
 </body>
 </html>

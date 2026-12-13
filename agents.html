@@ -4,158 +4,184 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agents · DecentAI</title>
-  <meta name="description" content="The agents the DecentAI project publishes: mail, calendars, chat, files, documents, the public web, records you keep, and a real web browser. Free, open source under Apache-2.0, and installed only after your review.">
-  <meta property="og:title" content="DecentAI agents">
+  <meta name="description" content="The agents the DecentAI project publishes: twenty in the DecentAI Agents source, the Browser in a source of its own, and three examples. Free, open source under Apache-2.0, installed after review.">
+  <link rel="canonical" href="https://decentai.io/agents">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DecentAI">
+  <meta property="og:title" content="Agents · DecentAI">
+  <meta property="og:description" content="The agents the DecentAI project publishes: twenty in the DecentAI Agents source, the Browser in a source of its own, and three examples. Free, open source under Apache-2.0, installed after review.">
+  <meta property="og:url" content="https://decentai.io/agents">
   <meta property="og:image" content="https://decentai.io/brand/decentai-og-1200x630.png">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="brand/decentai-mark-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="brand/decentai-mark-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the content</a>
   <header class="site-head">
-    <a class="site-brand" href="/" aria-label="DecentAI home">
-      <img class="site-logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="DecentAI">
-      <img class="site-logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="DecentAI">
-    </a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="product">Product</a>
-      <a href="agents" aria-current="page">Agents</a>
-      <a href="developers">Developers</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a class="btn" href="download">Get DecentAI</a>
-    </nav>
+    <div class="site-head__inner">
+      <a class="brand" href="/">
+        <img class="brand__mark" src="brand/decentai-mark-180.png" alt="" width="28" height="28">
+        <span class="brand__word">DecentAI</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="product">Product</a>
+        <a href="agents" aria-current="page">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="about">About</a>
+      </nav>
+      <a class="btn btn--primary site-head__get" href="download">Get DecentAI</a>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero hero--page">
-      <div class="hero-ground" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <span class="kicker">Agents</span>
+      <div class="hero__inner">
+        <span class="label">Agents</span>
         <h1>Agents for the work you already do.</h1>
-        <p class="hero-lead">Thirty-eight agents published by the DecentAI project, free and open source under Apache-2.0. Each one is installed only after your administrator reads what it declares, and does nothing else.</p>
+        <p class="lead">DecentAI ships with no agents. The project publishes twenty in the DecentAI Agents source, the Browser in a source of its own, and three examples of how an agent is made. All are free and open source under Apache-2.0, and each is installed only after a member reads what it would be allowed.</p>
       </div>
     </section>
 
-    <section class="band" id="add">
-      <div class="band-head">
-        <span class="kicker">Add them to your DecentAI</span>
-        <h2>Two catalogs, no credential needed.</h2>
-        <p>In DecentAI, open <strong>Agents</strong>, then <strong>Marketplace</strong>, choose <strong>Add a source</strong> and paste a catalog's address. Then review each agent and install the ones you want.</p>
-      </div>
-      <h3 class="group">DecentAI Agents</h3>
-      <p class="group-note">Thirty-seven agents, from mail to the records you keep.</p>
-      <pre class="code">https://raw.githubusercontent.com/decentai-io/decentai-official-agents/main/catalog/catalog.json</pre>
-      <h3 class="group">DecentAI Browser</h3>
-      <p class="group-note">A real web browser, in a catalog of its own.</p>
-      <pre class="code">https://raw.githubusercontent.com/decentai-io/decentai-browser-agent/main/catalog/catalog.json</pre>
-    </section>
-
-    <section class="band band--alt">
-      <div class="band-head">
-        <span class="kicker">Accounts you connect</span>
-        <h2>Sign in once; the platform keeps the tokens.</h2>
-        <p>The agent gets a fresh access token when it reads the account, never your password. Anything that sends, books or shares waits for your go-ahead.</p>
-      </div>
-      <h3 class="group">Mail, calendars and chat</h3>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Gmail</h3><p>Find, read, draft and, on your word, send. Reminders that fire only while a reply is missing.</p></article>
-        <article class="pillar"><h3>Outlook</h3><p>The same for a Microsoft 365 mailbox.</p></article>
-        <article class="pillar"><h3>Mail</h3><p>Any mail account, over IMAP and SMTP, with its address and an app password.</p></article>
-        <article class="pillar"><h3>Google Calendar</h3><p>What is on, who is free, and a booking that waits for your go-ahead.</p></article>
-        <article class="pillar"><h3>Microsoft Calendar</h3><p>The same for a Microsoft 365 calendar.</p></article>
-        <article class="pillar"><h3>Microsoft Teams</h3><p>Catch up on a chat, see whether someone answered; send or post on your go-ahead.</p></article>
-        <article class="pillar"><h3>Slack</h3><p>The same for Slack, with a watch for a mention or a direct message.</p></article>
-      </div>
-      <h3 class="group">Files and storage</h3>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Google Drive</h3><p>Find a file, see who can open it, bring a copy in; file and share on your go-ahead.</p></article>
-        <article class="pillar"><h3>OneDrive</h3><p>The same for a Microsoft 365 OneDrive.</p></article>
-        <article class="pillar"><h3>Dropbox</h3><p>The same, with a folder watched for what changed.</p></article>
-        <article class="pillar"><h3>Box</h3><p>The same for a Box account, its changes watched.</p></article>
-      </div>
-      <h3 class="group">Documents, spreadsheets and forms</h3>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Google Sheets</h3><p>A live spreadsheet read, written on your go-ahead, and watched for new rows.</p></article>
-        <article class="pillar"><h3>Excel Online</h3><p>The same for an Excel workbook in OneDrive.</p></article>
-        <article class="pillar"><h3>Google Docs</h3><p>Read, commented on, and edited only as a proposal you apply.</p></article>
-        <article class="pillar"><h3>Word Online</h3><p>A Word document read, its comments listed, edited only as a proposal you apply.</p></article>
-        <article class="pillar"><h3>Google Forms</h3><p>What a form asks, its responses, and a watch for new answers.</p></article>
-        <article class="pillar"><h3>Microsoft Forms</h3><p>A form's responses, read from the workbook they sync to.</p></article>
-        <article class="pillar"><h3>Notion</h3><p>Pages and databases you shared: read, a row written to the database's own schema.</p></article>
-      </div>
-      <h3 class="group">Tasks elsewhere</h3>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Microsoft To Do</h3><p>What is open and due, tasks added and ticked off.</p></article>
-        <article class="pillar"><h3>Google Tasks</h3><p>The same for Google Tasks.</p></article>
-        <article class="pillar"><h3>Todoist</h3><p>What is due, a task filed where you said, what you finished carried across.</p></article>
+    <section class="band band--alt" id="add" aria-labelledby="add-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Add them to DecentAI</span>
+          <h2 id="add-title">A source's address, and no credential.</h2>
+          <p>In the web app, open <strong>Resources</strong>, then <strong>Agents</strong>, then the <strong>Available</strong> tab. Press <strong>Add a source</strong>, under the list of sources, and paste an address. Pick an agent, read what it would be allowed, and install it.</p>
+        </div>
+        <h3 class="sub">DecentAI Agents</h3>
+        <p class="sub-note">The twenty agents below.</p>
+        <pre class="code code--wrap">https://raw.githubusercontent.com/decentai-io/decentai-official-agents/main/catalog/catalog.json</pre>
+        <h3 class="sub">DecentAI Browser</h3>
+        <p class="sub-note">A real web browser, in a source of its own.</p>
+        <pre class="code code--wrap">https://raw.githubusercontent.com/decentai-io/decentai-browser-agent/main/catalog/catalog.json</pre>
+        <h3 class="sub">Examples</h3>
+        <p class="sub-note">Three agents written to show how one is made, for developers and administrators.</p>
+        <pre class="code code--wrap">https://raw.githubusercontent.com/decentai-io/decentai-official-agents/main/catalog/examples.json</pre>
+        <p>Before installing, a member reviews an agent's functions and their levels, the kinds of secrets and data it keeps, and the hosts it connects to. Installing fetches its packages and checks each one against its digest and size; nothing runs until a session first calls it. A version never changes: an update is a new version, which a member installs.</p>
       </div>
     </section>
 
-    <section class="band">
-      <div class="band-head">
-        <span class="kicker">Files, the web, and the work in between</span>
-        <h2>Read with references, never invented.</h2>
-      </div>
-      <h3 class="group">Files you hand over</h3>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Documents</h3><p>PDFs, Word files and text read with page references; fields extracted with the sentence behind each.</p></article>
-        <article class="pillar"><h3>Spreadsheets</h3><p>CSV and Excel files inspected, reconciled and cleaned, with a log of every change.</p></article>
-        <article class="pillar"><h3>Presentations</h3><p>Decks read slide by slide with their notes; new decks made in your own template.</p></article>
-        <article class="pillar"><h3>JSON</h3><p>What is really in a file, a schema checked, two versions compared.</p></article>
-        <article class="pillar"><h3>Expenses</h3><p>Receipts into an itemized total you can defend, duplicates caught, your policy checked.</p></article>
-      </div>
-      <h3 class="group">The public web</h3>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Browser</h3><p>A real web browser driven by the chat's model, on any site. You watch it, and take over when a site wants a person. Paying, sending or deleting waits for you.</p><p class="pillar-links"><a href="https://github.com/decentai-io/decentai-browser-agent">Its own catalog</a></p></article>
-        <article class="pillar"><h3>Web Reader</h3><p>A page or online PDF read and quoted, with its section or page.</p></article>
-        <article class="pillar"><h3>Web Watch</h3><p>A page watched for the change that matters, reported once.</p></article>
-        <article class="pillar"><h3>Feeds</h3><p>RSS and Atom: what was published since the last look, exactly once.</p></article>
-        <article class="pillar"><h3>Places and Distances</h3><p>A place's hours and phone, and how far a trip is, on your organization's Google Maps key.</p></article>
-      </div>
-      <h3 class="group">What you keep</h3>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Tasks</h3><p>What you have to do, and what renews or expires: the notice deadline, not the renewal date.</p></article>
-        <article class="pillar"><h3>Timesheets</h3><p>Where the week went, by project, locked when handed in.</p></article>
-        <article class="pillar"><h3>Applications</h3><p>A guided application, one question at a time, each answer and document checked.</p></article>
-        <article class="pillar"><h3>Note</h3><p>Notes and decisions, kept and findable: the example every other agent is written from.</p></article>
-        <article class="pillar"><h3>Notebook</h3><p>Note in an earlier form, its content kept encrypted.</p></article>
-      </div>
-      <h3 class="group">Work nothing else covers</h3>
-      <div class="pillars kinds">
-        <article class="pillar"><h3>Code</h3><p>A Python program written for what you ask, shown to you with what it installs and reaches, and run only once you allow it.</p></article>
-        <article class="pillar"><h3>Connection Check</h3><p>What an agent can reach from where it runs: a declared host, an undeclared one, an inside address, each told apart.</p></article>
+    <section class="band" aria-labelledby="accounts">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Accounts you connect</span>
+          <h2 id="accounts">Sign in once; the engine keeps the tokens.</h2>
+          <p>The engine keeps a connected account's tokens, refreshes them, and hands the agent a fresh access token when it reads the account. Every Google agent asks for the same permissions, and so does every Microsoft agent, so one connected account serves them all. Several accounts may be connected.</p>
+        </div>
+        <h3 class="sub">Mail, calendars, tasks and chat</h3>
+        <div class="grid">
+          <article class="card"><h3>Outlook</h3><p>Mail, calendar and To Do of a Microsoft 365 or Outlook.com account: whole conversations, replies that keep the history, sent on your word; meetings found, booked and answered; tasks kept; watches for a reply, new mail and finished tasks.</p></article>
+          <article class="card"><h3>Gmail</h3><p>Search, whole threads, drafts with your files attached, reply-all, forward, labels and archive; sent on your word; a reply reminder and an inbox watch.</p></article>
+          <article class="card"><h3>Google Calendar</h3><p>Google Calendar and Google Tasks: what is on, who is free, bookings with a Meet link that wait for your go-ahead, invitations answered, and what was done.</p></article>
+          <article class="card"><h3>Microsoft Teams</h3><p>Work and school accounts: catch up on chats, see what you missed, send or post on your go-ahead; a watch for new messages.</p></article>
+          <article class="card"><h3>Slack</h3><p>Conversations, search, a direct message by name or address, reactions and files, as you; a watch for mentions and direct messages.</p></article>
+          <article class="card"><h3>Mail</h3><p>Any mail account, connected with its address and an app password: Yahoo, iCloud, Fastmail or your own server. Folders, whole conversations, attachments, sent on approval.</p></article>
+        </div>
+        <h3 class="sub">Files, documents, spreadsheets and forms</h3>
+        <div class="grid">
+          <article class="card"><h3>OneDrive</h3><p>OneDrive, work or personal, with the Word, Excel and Forms files in it: find, bring in, file, share, restore; Word edited as a proposal you apply; Excel read and written; watches.</p></article>
+          <article class="card"><h3>Google Drive</h3><p>Drive and shared drives with the Docs, Sheets and Forms in them: find, bring in, file and share; edit documents, write sheets, count form responses; watches.</p></article>
+          <article class="card"><h3>Dropbox</h3><p>Personal or team space: find, bring in, upload, file, share, restore; a folder watched for what changed.</p></article>
+          <article class="card"><h3>Notion</h3><p>Pages and databases you shared: read, a row written to the database's own schema, and changes watched.</p></article>
+          <article class="card"><h3>Todoist</h3><p>What is due, a task filed where you said or moved, and what you ticked off carried into your other lists.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="band band--cta">
-      <div class="cta-card">
-        <span class="kicker">Your own systems</span>
-        <h2>Need an agent for something only you have?</h2>
-        <p>Your ERP, CRM or internal portal can have an agent of its own, written in any language to the same standard and held to the same controls.</p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="developers">Write an agent</a>
-          <a class="btn" href="https://github.com/decentai-io/decentai-official-agents">The agents' source</a>
+    <section class="band band--alt" aria-labelledby="handover">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Files, the web, and what you keep</span>
+          <h2 id="handover">Read with references, never invented.</h2>
+        </div>
+        <h3 class="sub">On the organization's key</h3>
+        <div class="grid">
+          <article class="card"><h3>Places and Distances</h3><p>A place's address, hours and phone, and how far and how long a trip is, from Google Maps, on the organization's Google Maps Platform key.</p></article>
+        </div>
+        <h3 class="sub">Files you hand over</h3>
+        <div class="grid">
+          <article class="card"><h3>Documents</h3><p>PDFs, Word files, decks and scans read to the end with page references; fields extracted with the sentence behind each; Word, PDF and PowerPoint produced, in Arabic or English.</p></article>
+          <article class="card"><h3>Spreadsheets</h3><p>CSV, Excel and JSON: inspect, reconcile, clean, convert, pivot and compare, with a log of every change.</p></article>
+          <article class="card"><h3>Expenses</h3><p>Receipts, photos included, into an itemized total you can defend: duplicates caught in code, your policy checked.</p></article>
+        </div>
+        <h3 class="sub">The public web</h3>
+        <div class="grid">
+          <article class="card"><h3>Browser</h3><p>A real web browser driven by the session's model, on any site. Members watch it on the session's screen, and may be asked to take it over when a site wants a person. Anything that can't be taken back, such as paying, ordering, sending, deleting or publishing, stops and asks a member first.</p><p class="card__links"><a href="https://github.com/decentai-io/decentai-browser-agent">Its own source</a></p></article>
+          <article class="card"><h3>Web Reader</h3><p>A public page or online PDF read and quoted, with its section or page. A page that needs a browser is handed to the Browser.</p></article>
+          <article class="card"><h3>Web Watch</h3><p>Pages and feeds watched for the change that matters: a phrase, a value, a price crossing a threshold, new feed items. Reported once, on a schedule.</p></article>
+        </div>
+        <h3 class="sub">Work nothing else covers</h3>
+        <div class="grid">
+          <article class="card"><h3>Code</h3><p>A Python program written for what you ask, shown to you first with the packages it installs, the hosts it reaches and the files it reads, and run only once you allow it.</p></article>
+        </div>
+        <h3 class="sub">What you keep</h3>
+        <div class="grid">
+          <article class="card"><h3>Tasks</h3><p>What you have to do, and everything that renews or expires: the notice deadline, not the renewal date.</p></article>
+          <article class="card"><h3>Timesheets</h3><p>Where the week went, by project: a timer, meetings placed by your own rules, gaps found, locked when handed in.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="examples">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Examples</span>
+          <h2 id="examples">How an agent is made.</h2>
+          <p>In a source of their own, not in the one people browse.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><h3>Note</h3><p>Notes and decisions, kept and findable, and every feature the engine enforces in one agent: the example the others are written from.</p></article>
+          <article class="card"><h3>Applications</h3><p>A guided application on a form the agent carries: one question at a time, every answer and document checked as it arrives.</p></article>
+          <article class="card"><h3>Connection Check</h3><p>What an agent can reach from where it runs: the host it declared, one it did not, an address inside the network, each told apart.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--tight-top" aria-labelledby="own">
+      <div class="band__inner">
+        <div class="cta">
+          <span class="label">Your own systems</span>
+          <h2 id="own">Need an agent for something only you have?</h2>
+          <p>Write it in any language, to the same standard, and publish it in a source of your own. It is held to the same levels, trust and hosts as every other agent.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="developers">Write an agent</a>
+            <a class="btn" href="https://github.com/decentai-io/decentai-official-agents">The agents' source code</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-foot">
-    <span>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software; its agents are open source under Apache-2.0.</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a href="mailto:support@decentai.io">Security</a>
-      <a href="about">About</a>
-      <a href="privacy">Privacy</a>
-      <a href="support">Support</a>
-      <a href="mailto:support@decentai.io">Contact</a>
-    </nav>
+    <div class="site-foot__inner">
+      <a href="/" aria-label="DecentAI home">
+        <img class="site-foot__logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="" width="118" height="32">
+        <img class="site-foot__logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="" width="118" height="32">
+      </a>
+      <nav aria-label="Footer">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="download">Get DecentAI</a>
+        <a href="about">About</a>
+        <a href="support">Support</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="delete-account">Delete your account</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source code</a>
+        <a href="mailto:support@decentai.io">support@decentai.io</a>
+      </nav>
+      <p>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software, available on request; its agents are open source under Apache-2.0.</p>
+    </div>
   </footer>
 </body>
 </html>

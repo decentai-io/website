@@ -5,37 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · DecentAI</title>
   <meta name="description" content="DecentAI is developed and published by DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi, United Arab Emirates.">
+  <link rel="canonical" href="https://decentai.io/about">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DecentAI">
+  <meta property="og:title" content="About · DecentAI">
+  <meta property="og:description" content="DecentAI is developed and published by DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi, United Arab Emirates.">
+  <meta property="og:url" content="https://decentai.io/about">
+  <meta property="og:image" content="https://decentai.io/brand/decentai-og-1200x630.png">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="brand/decentai-mark-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="brand/decentai-mark-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the content</a>
   <header class="site-head">
-    <a class="site-brand" href="/" aria-label="DecentAI home">
-      <img class="site-logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="DecentAI">
-      <img class="site-logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="DecentAI">
-    </a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="product">Product</a>
-      <a href="agents">Agents</a>
-      <a href="developers">Developers</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a class="btn" href="download">Get DecentAI</a>
-    </nav>
+    <div class="site-head__inner">
+      <a class="brand" href="/">
+        <img class="brand__mark" src="brand/decentai-mark-180.png" alt="" width="28" height="28">
+        <span class="brand__word">DecentAI</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="about" aria-current="page">About</a>
+      </nav>
+      <a class="btn btn--primary site-head__get" href="download">Get DecentAI</a>
+    </div>
   </header>
 
-  <main class="doc">
-    <span class="kicker">About</span>
+  <main id="main" class="doc">
+    <span class="label">About</span>
     <h1>Who makes DecentAI</h1>
     <p class="doc-meta">DecentAI is developed and published by DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi, United Arab Emirates.</p>
 
-    <section class="doc-short">
-      <h2>The company</h2>
+    <section class="doc-short" aria-labelledby="company">
+      <h2 id="company">The company</h2>
       <ul>
         <li><strong>Legal name:</strong> DECENT INTELLIGENCE ARTIFICIAL SERVICES</li>
         <li><strong>Trading as:</strong> DecentAI</li>
@@ -45,34 +57,44 @@
     </section>
 
     <h2>What we make</h2>
-    <p>DecentAI is a platform for running AI agents under an organization's own control. It runs on your own computer or in your own environment; every agent is reviewed before it is installed, checked on every call, and recorded.</p>
+    <p>DecentAI is a platform for running AI agents, on your own computer or on your organization's own infrastructure. People ask an assistant for work in plain words, in sessions; the assistant does it through agents. Everything an agent does is declared in advance, checked at every call, and recorded.</p>
     <ul>
-      <li><strong>The platform</strong> and its <strong>web client</strong>, proprietary and available on request: see <a href="download">Get DecentAI</a>.</li>
-      <li><strong>Agents</strong>, open source under Apache-2.0, built to the published agent standard and offered in public catalogs: see <a href="agents">Agents</a>.</li>
-      <li><strong>The apps</strong> for iPhone, Android, Windows and macOS, which connect to a DecentAI server, coming soon. See <a href="support">Support</a> and the <a href="privacy">privacy policy</a>.</li>
+      <li><strong>The engine</strong> and its <strong>web app</strong>, proprietary and available on request: see <a href="download">Get DecentAI</a>.</li>
+      <li><strong>The phone apps</strong> for iPhone and Android, on the App Store and Google Play, and <strong>the desktop app</strong> for Windows and macOS, which is free. Each connects to a DecentAI engine. See <a href="support">Support</a> and the <a href="privacy">privacy policy</a>.</li>
+      <li><strong>Agents</strong>, open source under Apache-2.0, written to the published agent standard and offered in public sources: see <a href="agents">Agents</a>.</li>
     </ul>
 
     <h2>Why</h2>
-    <p>AI agents are most useful where the work is: in mail, documents and the systems an organization already runs. That is also where they can do the most harm. DecentAI is built so an organization decides which agents exist, who may use them and what each action may do, and can read afterwards exactly what happened. Nothing about its people, conversations or data passes through us.</p>
+    <p>AI agents are most useful where the work is: in mail, documents and the systems an organization already runs. That is also where they can do the most harm. DecentAI is built so an organization decides which agents are installed, who may use them and which calls wait for a person, and can read afterwards what was asked and how it came out. We host nothing: the engine runs where you run it.</p>
 
     <h2>How we work</h2>
-    <p>The platform and its apps are proprietary; their code is not published, and we grant access case by case. The agents and the agent standard are open source, on <a href="https://github.com/decentai-io/decentai-official-agents">GitHub</a>, where anyone can read the code, report a problem or propose a change. Report a security problem privately to <a href="mailto:support@decentai.io">support@decentai.io</a>.</p>
+    <p>The engine and its apps are proprietary; their code is not published, and we grant access case by case. The agents and the agent standard are open source, on <a href="https://github.com/decentai-io/decentai-official-agents">GitHub</a>, where anyone can read the code, report a problem or propose a change. Report a security problem privately to <a href="mailto:support@decentai.io">support@decentai.io</a>.</p>
 
     <h2>Contact</h2>
     <p>Write to <a href="mailto:support@decentai.io">support@decentai.io</a>. We answer within a few working days.</p>
   </main>
 
   <footer class="site-foot">
-    <span>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software; its agents are open source under Apache-2.0.</span>
-    <nav aria-label="Footer">
-      <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source</a>
-      <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
-      <a href="mailto:support@decentai.io">Security</a>
-      <a href="about">About</a>
-      <a href="privacy">Privacy</a>
-      <a href="support">Support</a>
-      <a href="mailto:support@decentai.io">Contact</a>
-    </nav>
+    <div class="site-foot__inner">
+      <a href="/" aria-label="DecentAI home">
+        <img class="site-foot__logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="" width="118" height="32">
+        <img class="site-foot__logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="" width="118" height="32">
+      </a>
+      <nav aria-label="Footer">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="download">Get DecentAI</a>
+        <a href="about">About</a>
+        <a href="support">Support</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="delete-account">Delete your account</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source code</a>
+        <a href="mailto:support@decentai.io">support@decentai.io</a>
+      </nav>
+      <p>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software, available on request; its agents are open source under Apache-2.0.</p>
+    </div>
   </footer>
 </body>
 </html>

@@ -1,7 +1,23 @@
 # decentai.io
 
-The DecentAI website, served by GitHub Pages from this repository's `main` branch at decentai.io (`CNAME`).
+The DecentAI website, served by GitHub Pages from this repository's `main` branch at decentai.io (`CNAME`). A push to `main` publishes it.
 
-Each page is one HTML file, served without its extension: `index.html` (home), `product.html`, `agents.html`, `developers.html`, `download.html` (how to get DecentAI: it is proprietary and available on request), `about.html` (the company behind DecentAI), `privacy.html` (the apps' privacy policy) and `support.html`, all styled by `site.css`; there is no build step. The privacy and support pages are the ones the app stores link to: keep their addresses. The marks in `brand/` and `favicon.ico` are copies of the ones in the desktop app's repository, which is private; its `brand.md` governs their use.
+Each page is one HTML file, served without its extension, and all are styled by `site.css`; there is no build step, no framework and no script:
 
-The site never calls the platform open source: the platform and its apps are proprietary, and only the agents (`decentai-official-agents`, `decentai-browser-agent`) are open source, under Apache-2.0.
+| File | Is |
+|---|---|
+| `index.html` | home |
+| `product.html` | how DecentAI works: spaces and sessions, trust and requests, who may do what, resources, activity, and the engine's nodes and ways in |
+| `agents.html` | the agents in the public sources, and how to add them |
+| `developers.html` | writing an agent, publishing a source, and calling DecentAI with an API key |
+| `download.html` | how to get DecentAI (proprietary, available on request), what it runs on, and the apps |
+| `about.html` | the company behind DecentAI |
+| `privacy.html` | the apps' privacy policy |
+| `support.html` | help with the apps |
+| `delete-account.html` | how to have an account or data deleted |
+
+The app stores link to `privacy`, `support` and `delete-account`: keep their addresses and their meaning. `app/version.json` is read by the phone apps, and `CNAME`, `.nojekyll` and `google0583516eb64d7643.html` serve GitHub Pages and Google: leave all four as they are.
+
+Every page has the same head, header and footer. The look is the web app's: its colours, IBM Plex Sans with IBM Plex Serif for the brand word and a page's first heading, light or dark as the reader's system says. The marks in `brand/` and `favicon.ico` are copies of the ones in the desktop app's repository, which is private; its `brand.md` governs their use. Pictures of the product are drawn in HTML and CSS, never screenshots.
+
+What the site says comes from the engine's documentation, the web app's Guide and the agents' repositories, in their words. It never calls the platform open source: the engine and its apps are proprietary, and only the agents (`decentai-official-agents`, `decentai-browser-agent`) are open source, under Apache-2.0. It publishes no prices, and its one address is support@decentai.io.
