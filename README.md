@@ -11,6 +11,8 @@ Each page is one HTML file, served without its extension, and all are styled by 
 | `agents.html` | the agents in the public sources, and how to add them |
 | `developers.html` | writing an agent, publishing a source, and calling DecentAI with an API key |
 | `download.html` | how to get DecentAI (proprietary, available on request), what it runs on, and the apps |
+| `install.html` | installing DecentAI: one machine, more machines, AWS, Azure and Google Cloud, a machine behind a router, every setting of each kind, and the commands after |
+| `install.sh` | what `curl -fsSL https://decentai.io/install.sh \| sudo sh` runs: a copy of the engine's `install.sh`, which fetches the version it names. Keep it the same as the engine's of the latest release. |
 | `about.html` | the company behind DecentAI |
 | `privacy.html` | the apps' privacy policy |
 | `support.html` | help with the apps |

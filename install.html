@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install DecentAI · DecentAI</title>
+  <meta name="description" content="Install DecentAI: one command on a Linux machine, a whole deployment in another, and a machine added with one line, in your own data centre, in AWS, Azure or Google Cloud, or behind a router.">
+  <link rel="canonical" href="https://decentai.io/install">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DecentAI">
+  <meta property="og:title" content="Install DecentAI · DecentAI">
+  <meta property="og:description" content="Install DecentAI: one command on a Linux machine, a whole deployment in another, and a machine added with one line, in your own data centre, in AWS, Azure or Google Cloud, or behind a router.">
+  <meta property="og:url" content="https://decentai.io/install">
+  <meta property="og:image" content="https://decentai.io/brand/decentai-og-1200x630.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0e0d" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/decentai-mark-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="brand/decentai-mark-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+  <header class="site-head">
+    <div class="site-head__inner">
+      <a class="brand" href="/">
+        <img class="brand__mark" src="brand/decentai-mark-180.png" alt="" width="28" height="28">
+        <span class="brand__word">DecentAI</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="about">About</a>
+      </nav>
+      <a class="btn btn--primary site-head__get" href="download">Get DecentAI</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero--page">
+      <div class="hero__inner">
+        <span class="label">Install</span>
+        <h1>Install DecentAI.</h1>
+        <p class="lead">One command puts DecentAI on a Linux machine. One more makes a whole deployment there, or adds a machine to one: in your own data centre, in AWS, Azure or Google Cloud, or on a laptop behind a home router.</p>
+        <div class="actions">
+          <a class="btn btn--primary btn--lg" href="#one-machine">On one machine</a>
+          <a class="btn btn--lg" href="#settings">Every setting</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt" id="one-machine" aria-labelledby="one-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">One machine</span>
+          <h2 id="one-title">A whole deployment, in two commands.</h2>
+          <p>A Linux machine on x86_64 or arm64, with 8 GB of memory or more, cgroups v2 (every current distribution), ports 80 and 443 open to the internet, and a domain that points at it.</p>
+        </div>
+        <pre class="code">curl -fsSL https://decentai.io/install.sh | sudo sh
+sudo decentai install --domain ai.example.com --email you@example.com</pre>
+        <ol class="steps">
+          <li><h3>install.sh</h3><p>Installs Docker where there is none, fetches the image <code>ghcr.io/decentai-io/decentai</code>, loads the sandbox's AppArmor profile where the machine has AppArmor, and puts the command <code>decentai</code> on the machine.</p></li>
+          <li><h3>decentai install</h3><p>Makes the deployment's own two roots, a database, the registrar, an api node, a runtime, a sandbox and an edge, a root user for your email, and the way in at your domain, with a certificate from Let's Encrypt.</p></li>
+          <li><h3>Your roots' keys</h3><p>It asks for a passphrase, then shows the private keys of the deployment's two roots, encrypted under it. Copy them off the machine: they are deleted from it, and are on no machine of the deployment. You need them once a year, to renew the registrar's signing certificate.</p></li>
+          <li><h3>Sign in</h3><p>Open your domain. The root user's first code was printed; with it, set a password. Then make an organization, add your users, and add a model connection.</p></li>
+        </ol>
+        <p class="table-note">Without a licence, a deployment runs free: one node of each kind, 3 users, and no end. For more, send us the line <code>deployment</code> that <code>sudo decentai licence show</code> prints, and install the licence we send back with <code>sudo decentai licence install &lt;file&gt;</code>. It counts at once.</p>
+      </div>
+    </section>
+
+    <section class="band" id="more-machines" aria-labelledby="more-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">More machines</span>
+          <h2 id="more-title">Add a machine with one line.</h2>
+          <p>On the machine of the registrar, make a join text: where the registrar is, the fingerprint of your roots, and a join key for each kind it lets in. It is secret, and lasts 90 days at most.</p>
+        </div>
+        <pre class="code">sudo decentai join-text --kinds runtime sandbox --days 30</pre>
+        <p>On the other machine:</p>
+        <pre class="code">curl -fsSL https://decentai.io/install.sh | sudo sh
+sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi…
+sudo decentai add runtime --from decentai-join-1.eyJyZWdpc3RyYXIiOi…</pre>
+        <p class="table-note">Each node takes all it needs from the join text, at each start. The machine must reach the registrar's port 8004, and the others must reach its own: 8006 for a runtime, 8007 for a sandbox. Where nothing can reach it, see <a href="#laptop">a laptop</a>.</p>
+      </div>
+    </section>
+
+    <section class="band band--alt" id="clouds" aria-labelledby="clouds-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">In a cloud</span>
+          <h2 id="clouds-title">Machines that start by themselves.</h2>
+          <p>For a scaling group, a cluster or a container service, put the join text's parts in the cloud's secret store once. Each machine reads it with its own cloud identity: no key is ever given to DecentAI.</p>
+        </div>
+        <pre class="code">sudo decentai join-text --kinds runtime sandbox --into aws:/decentai/prod
+sudo decentai join-text --kinds runtime sandbox --into azure:my-vault/prod
+sudo decentai join-text --kinds runtime sandbox --into gcp:my-project/prod</pre>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">What each cloud needs</caption>
+            <thead><tr><th scope="col">Cloud</th><th scope="col">The store</th><th scope="col">The machine's identity is granted</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">AWS</th><td>Systems Manager Parameter Store, <code>/decentai/prod/*</code></td><td><code>ssm:GetParameters</code> on <code>parameter/decentai/prod/*</code>, and <code>kms:Decrypt</code></td></tr>
+              <tr><th scope="row">Azure</th><td>a Key Vault, secrets <code>prod-*</code></td><td>the role <em>Key Vault Secrets User</em>, for the machine's managed identity</td></tr>
+              <tr><th scope="row">Google Cloud</th><td>Secret Manager, secrets <code>prod-*</code></td><td>the role <em>Secret Manager Secret Accessor</em>, for the machine's service account</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub">A scaling group of virtual machines</h3>
+        <p>An Auto Scaling group, a virtual machine scale set or a managed instance group, of any Linux image. Its start-up script:</p>
+        <pre class="code">#!/bin/sh
+curl -fsSL https://decentai.io/install.sh | sh
+decentai add sandbox --from aws:/decentai/prod</pre>
+        <p class="table-note">Use <code>azure:my-vault/prod</code> or <code>gcp:my-project/prod</code> in the other clouds. The machine's private address and its zone are found from the cloud; runtimes prefer sandboxes in their own zone. A sandbox needs a virtual machine of its own: it can't run on Fargate or Cloud Run.</p>
+        <h3 class="sub">Containers: ECS, Kubernetes</h3>
+        <p>Runtimes, api nodes and edges also run as containers. The image, with this command, its port 8004 reachable by the other nodes:</p>
+        <pre class="code">ghcr.io/decentai-io/decentai:1.0.0   start runtime --from aws:/decentai/prod --address auto</pre>
+        <p class="table-note">On ECS, give the task the network mode <code>awsvpc</code> and a task role that may read the store. On Kubernetes, give the pod <code>POD_IP</code> from <code>status.podIP</code>, and an identity that may read the store (IRSA, Workload Identity). A node of a kind is drained when it is stopped: give a runtime 75 seconds, a sandbox 105.</p>
+      </div>
+    </section>
+
+    <section class="band" id="laptop" aria-labelledby="laptop-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Behind a router</span>
+          <h2 id="laptop-title">A laptop, or any machine nothing can reach.</h2>
+          <p>A node behind NAT is reached through a relay: a small server of yours with a public address. The node holds a tunnel to it; the relay passes each connection through, end to end, and reads none of it. Any node may be reached this way, but the registrar.</p>
+        </div>
+        <pre class="code">sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi… --relay relay.example.com</pre>
+        <p class="table-note">The relay is open source: <a href="https://github.com/decentai-io/decentai-relay">decentai-relay</a>, the image <code>ghcr.io/decentai-io/relay</code>. On Windows and macOS, run the commands in a Linux virtual machine, such as WSL 2.</p>
+      </div>
+    </section>
+
+    <section class="band band--alt" id="settings" aria-labelledby="settings-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Every setting</span>
+          <h2 id="settings-title">What each kind of node reads.</h2>
+          <p><code>decentai install</code> and <code>decentai add</code> set all of it. To set any of it yourself, <code>decentai settings &lt;kind&gt;</code> prints every variable and every setting of a kind, each said at length, with its default.</p>
+        </div>
+        <pre class="code">decentai settings registrar
+decentai settings api
+decentai settings runtime
+decentai settings sandbox
+decentai settings edge</pre>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">The variables every kind reads</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Is</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>&lt;KIND&gt;_REGISTRAR</code></th><td>the registrar's address, a host and a port. Not the registrar's own.</td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_ADDRESS</code></th><td>where the other nodes reach this one; <code>--address auto</code> finds it</td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_DIRECTORY</code></th><td>its directory, a volume: <code>/&lt;kind&gt;</code></td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_SETTINGS</code></th><td>its settings file: <code>&lt;kind&gt;.toml</code> in its directory</td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_PLACE</code></th><td>where it runs, such as <code>aws:eu-west-1:eu-west-1a</code>; found in a cloud</td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_RELAY</code>, <code>&lt;KIND&gt;_RELAY_KEY</code></th><td>a relay the others reach it through, and the relay's key</td></tr>
+              <tr><th scope="row"><code>API_SECRETS</code></th><td>an api node's secrets file: its database, its encryption keys, its mail</td></tr>
+              <tr><th scope="row"><code>REGISTRAR_DATABASE</code>, <code>REGISTRAR_PASSPHRASE</code></th><td>the registrar's database, and the passphrase of its signing key</td></tr>
+              <tr><th scope="row"><code>LOG_LEVEL</code></th><td><code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code> or <code>ERROR</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">In a store, each is an item: <code>registrar</code>, <code>roots</code>, <code>join-key-&lt;kind&gt;</code>, <code>settings-&lt;kind&gt;</code>, <code>secrets-api</code>, <code>licence</code>, <code>relay</code> and <code>relay-key</code>.</p>
+      </div>
+    </section>
+
+    <section class="band" id="keeping" aria-labelledby="keeping-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Keeping it</span>
+          <h2 id="keeping-title">The few commands you need after.</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Commands on a host</caption>
+            <thead><tr><th scope="col">Command</th><th scope="col">Does</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>decentai status</code></th><td>the nodes on this machine, and every node the registrar knows</td></tr>
+              <tr><th scope="row"><code>decentai upgrade &lt;image&gt;</code></th><td>every node on this machine, from a new version, one after another</td></tr>
+              <tr><th scope="row"><code>decentai licence show</code></th><td>your deployment's fingerprint, and its licence</td></tr>
+              <tr><th scope="row"><code>decentai signing-certificate renew --keys &lt;file&gt;</code></th><td>once a year, with your roots' keys</td></tr>
+              <tr><th scope="row"><code>decentai stop &lt;kind&gt;</code>, <code>restart</code>, <code>remove</code></th><td>a node of this machine: stopped letting its work end, started again, or taken off</td></tr>
+              <tr><th scope="row"><code>decentai registrar node list</code></th><td>every node, where it is, its place, and when it was last heard of</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="actions actions--after">
+          <a class="btn btn--primary" href="mailto:support@decentai.io">Ask us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <a href="/" aria-label="DecentAI home">
+        <img class="site-foot__logo only-light" src="brand/decentai-lockup-horizontal.svg" alt="" width="118" height="32">
+        <img class="site-foot__logo only-dark" src="brand/decentai-lockup-horizontal-dark.svg" alt="" width="118" height="32">
+      </a>
+      <nav aria-label="Footer">
+        <a href="product">Product</a>
+        <a href="agents">Agents</a>
+        <a href="developers">Developers</a>
+        <a href="download">Get DecentAI</a>
+        <a href="install">Install</a>
+        <a href="about">About</a>
+        <a href="support">Support</a>
+        <a href="privacy">Privacy policy</a>
+        <a href="delete-account">Delete your account</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents/blob/main/STANDARD.md">Agent standard</a>
+        <a href="https://github.com/decentai-io/decentai-official-agents">Agents' source code</a>
+        <a href="mailto:support@decentai.io">support@decentai.io</a>
+      </nav>
+      <p>© 2026 DECENT INTELLIGENCE ARTIFICIAL SERVICES, Abu Dhabi. DecentAI is proprietary software, available on request; its agents are open source under Apache-2.0.</p>
+    </div>
+  </footer>
+</body>
+</html>
