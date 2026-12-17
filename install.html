@@ -119,7 +119,7 @@ decentai add sandbox --from aws:/decentai/prod</pre>
         <p class="table-note">Use <code>azure:my-vault/prod</code> or <code>gcp:my-project/prod</code> in the other clouds. The machine's private address and its zone are found from the cloud; runtimes prefer sandboxes in their own zone. A sandbox needs a virtual machine of its own: it can't run on Fargate or Cloud Run.</p>
         <h3 class="sub">Containers: ECS, Kubernetes</h3>
         <p>Runtimes, api nodes and edges also run as containers. The image, with this command, its port 8004 reachable by the other nodes:</p>
-        <pre class="code">ghcr.io/decentai-io/decentai:1.0.1   start runtime --from aws:/decentai/prod --address auto</pre>
+        <pre class="code">ghcr.io/decentai-io/decentai:1.0.2   start runtime --from aws:/decentai/prod --address auto</pre>
         <p class="table-note">On ECS, give the task the network mode <code>awsvpc</code> and a task role that may read the store. On Kubernetes, give the pod <code>POD_IP</code> from <code>status.podIP</code>, and an identity that may read the store (IRSA, Workload Identity). A node of a kind is drained when it is stopped: give a runtime 75 seconds, a sandbox 105.</p>
       </div>
     </section>
@@ -181,7 +181,7 @@ decentai settings edge</pre>
             <thead><tr><th scope="col">Command</th><th scope="col">Does</th></tr></thead>
             <tbody>
               <tr><th scope="row"><code>decentai status</code></th><td>the nodes on this machine, and every node the registrar knows</td></tr>
-              <tr><th scope="row"><code>decentai upgrade &lt;image&gt;</code></th><td>every node on this machine, from a new version, one after another</td></tr>
+              <tr><th scope="row"><code>decentai upgrade &lt;image&gt;</code></th><td>every node on this machine, from a new version, one after another. Run <code>install.sh</code> with that <code>DECENTAI_VERSION</code> first: it loads the version's sandbox profile.</td></tr>
               <tr><th scope="row"><code>decentai licence show</code></th><td>your deployment's fingerprint, and its licence</td></tr>
               <tr><th scope="row"><code>decentai signing-certificate renew --keys &lt;file&gt;</code></th><td>once a year, with your roots' keys</td></tr>
               <tr><th scope="row"><code>decentai stop &lt;kind&gt;</code>, <code>restart</code>, <code>remove</code></th><td>a node of this machine: stopped letting its work end, started again, or taken off</td></tr>
