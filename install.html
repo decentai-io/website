@@ -86,6 +86,7 @@ sudo decentai install --domain ai.example.com --email you@example.com</pre>
 sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi…
 sudo decentai add runtime --from decentai-join-1.eyJyZWdpc3RyYXIiOi…</pre>
         <p class="table-note">Each node takes all it needs from the join text, at each start. The machine must reach the registrar's port 8004, and the others must reach its own: 8006 for a runtime, 8007 for a sandbox. Where nothing can reach it, see <a href="#laptop">a laptop</a>.</p>
+        <p class="table-note">Across clouds or networks, say where the others reach each machine: <code>--address</code> with its public address, given to <code>decentai install</code> on the first machine and to <code>decentai add</code> on each other. Each machine's firewall then lets in the others' addresses, its own included, on the ports of the nodes it holds.</p>
       </div>
     </section>
 
@@ -118,7 +119,7 @@ decentai add sandbox --from aws:/decentai/prod</pre>
         <p class="table-note">Use <code>azure:my-vault/prod</code> or <code>gcp:my-project/prod</code> in the other clouds. The machine's private address and its zone are found from the cloud; runtimes prefer sandboxes in their own zone. A sandbox needs a virtual machine of its own: it can't run on Fargate or Cloud Run.</p>
         <h3 class="sub">Containers: ECS, Kubernetes</h3>
         <p>Runtimes, api nodes and edges also run as containers. The image, with this command, its port 8004 reachable by the other nodes:</p>
-        <pre class="code">ghcr.io/decentai-io/decentai:1.0.0   start runtime --from aws:/decentai/prod --address auto</pre>
+        <pre class="code">ghcr.io/decentai-io/decentai:1.0.1   start runtime --from aws:/decentai/prod --address auto</pre>
         <p class="table-note">On ECS, give the task the network mode <code>awsvpc</code> and a task role that may read the store. On Kubernetes, give the pod <code>POD_IP</code> from <code>status.podIP</code>, and an identity that may read the store (IRSA, Workload Identity). A node of a kind is drained when it is stopped: give a runtime 75 seconds, a sandbox 105.</p>
       </div>
     </section>
@@ -130,7 +131,7 @@ decentai add sandbox --from aws:/decentai/prod</pre>
           <h2 id="laptop-title">A laptop, or any machine nothing can reach.</h2>
           <p>A node behind NAT is reached through a relay: a small server of yours with a public address. The node holds a tunnel to it; the relay passes each connection through, end to end, and reads none of it. Any node may be reached this way, but the registrar.</p>
         </div>
-        <pre class="code">sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi… --relay relay.example.com</pre>
+        <pre class="code">sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi… --relay relay.example.com --relay-key &lt;the relay's key&gt;</pre>
         <p class="table-note">The relay is open source: <a href="https://github.com/decentai-io/decentai-relay">decentai-relay</a>, the image <code>ghcr.io/decentai-io/relay</code>. On Windows and macOS, run the commands in a Linux virtual machine, such as WSL 2.</p>
       </div>
     </section>
