@@ -49,6 +49,7 @@
         <p class="lead">One command puts DecentAI on a Linux machine. One more makes a whole deployment there, or adds a machine to one: in your own data centre, in AWS, Azure or Google Cloud, or on a laptop behind a home router.</p>
         <div class="actions">
           <a class="btn btn--primary btn--lg" href="#one-machine">On one machine</a>
+          <a class="btn btn--lg" href="#clouds">In your cloud</a>
           <a class="btn btn--lg" href="#settings">Every setting</a>
         </div>
       </div>
@@ -94,9 +95,25 @@ sudo decentai add runtime --from decentai-join-1.eyJyZWdpc3RyYXIiOi…</pre>
       <div class="band__inner">
         <div class="band__head">
           <span class="label">In a cloud</span>
-          <h2 id="clouds-title">Machines that start by themselves.</h2>
-          <p>For a scaling group, a cluster or a container service, put the join text's parts in the cloud's secret store once. Each machine reads it with its own cloud identity: no key is ever given to DecentAI.</p>
+          <h2 id="clouds-title">Your cloud, from a recipe.</h2>
+          <p>A recipe for each cloud makes the machine, workers that start by themselves, their network, their firewall and a secret store. Then one command on the machine makes the deployment, and hands you your roots' keys.</p>
         </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">The recipe for each cloud</caption>
+            <thead><tr><th scope="col">Cloud</th><th scope="col">The recipe</th><th scope="col">Run with</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">AWS</th><td><a href="https://github.com/decentai-io/decentai/tree/main/cloud/aws">cloud/aws</a></td><td>CloudFormation</td></tr>
+              <tr><th scope="row">Azure</th><td><a href="https://github.com/decentai-io/decentai/tree/main/cloud/azure">cloud/azure</a></td><td>Bicep, with the Azure CLI</td></tr>
+              <tr><th scope="row">Google Cloud</th><td><a href="https://github.com/decentai-io/decentai/tree/main/cloud/gcp">cloud/gcp</a></td><td>Terraform</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A few minutes after the recipe is done, open a shell on the machine, as its outputs say, and run the command they give:</p>
+        <pre class="code">cd ~ &amp;&amp; sudo decentai install --domain ai.example.com --email you@example.com</pre>
+        <p class="table-note">The domain points at the machine first: the recipe's outputs give its address. Workers join by themselves within 5 minutes of the deployment being made; beyond the free licence's one node of each kind, they wait for a licence. What each recipe makes, asks and gives: <a href="https://github.com/decentai-io/decentai/tree/main/cloud">the recipes' guide</a>.</p>
+        <h3 class="sub">Machines that start by themselves</h3>
+        <p>Without a recipe, for a scaling group, a cluster or a container service of your own: put the join text's parts in the cloud's secret store once. Each machine reads it with its own cloud identity: no key is ever given to DecentAI.</p>
         <pre class="code">sudo decentai join-text --kinds runtime sandbox --into aws:/decentai/prod
 sudo decentai join-text --kinds runtime sandbox --into azure:my-vault/prod
 sudo decentai join-text --kinds runtime sandbox --into gcp:my-project/prod</pre>
