@@ -146,9 +146,9 @@ decentai add sandbox --from aws:/decentai/prod</pre>
         <div class="band__head">
           <span class="label">Behind a router</span>
           <h2 id="laptop-title">A laptop, or any machine nothing can reach.</h2>
-          <p>A node behind NAT is reached through a relay: a small server of yours with a public address. The node holds a tunnel to it; the relay passes each connection through, end to end, and reads none of it. Any node may be reached this way, but the registrar.</p>
+          <p>A node behind NAT is reached through a relay: a small server of yours with a public address. The relay knows a node by its certificate: its operator serves your deployment once, with the roots file that <code>decentai roots</code> prints, which holds no key. The node holds a tunnel to it; the relay passes each connection through, end to end, and reads none of it. Any node may be reached this way but the registrar; an edge is reached through a relay by a way in.</p>
         </div>
-        <pre class="code">sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi… --relay relay.example.com --relay-key &lt;the relay's key&gt;</pre>
+        <pre class="code">sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi… --relay relay.example.com</pre>
         <p class="table-note">The relay is open source: <a href="https://github.com/decentai-io/decentai-relay">decentai-relay</a>, the image <code>ghcr.io/decentai-io/relay</code>. On Windows and macOS, run the commands in a Linux virtual machine, such as WSL 2.</p>
       </div>
     </section>
@@ -175,14 +175,14 @@ decentai settings edge</pre>
               <tr><th scope="row"><code>&lt;KIND&gt;_DIRECTORY</code></th><td>its directory, a volume: <code>/&lt;kind&gt;</code></td></tr>
               <tr><th scope="row"><code>&lt;KIND&gt;_SETTINGS</code></th><td>its settings file: <code>&lt;kind&gt;.toml</code> in its directory</td></tr>
               <tr><th scope="row"><code>&lt;KIND&gt;_PLACE</code></th><td>where it runs, such as <code>aws:eu-west-1:eu-west-1a</code>; found in a cloud</td></tr>
-              <tr><th scope="row"><code>&lt;KIND&gt;_RELAY</code>, <code>&lt;KIND&gt;_RELAY_KEY</code></th><td>a relay the others reach it through, and the relay's key</td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_RELAY</code></th><td>a relay the others reach it through</td></tr>
               <tr><th scope="row"><code>API_SECRETS</code></th><td>an api node's secrets file: its database, its encryption keys, its mail</td></tr>
               <tr><th scope="row"><code>REGISTRAR_DATABASE</code>, <code>REGISTRAR_PASSPHRASE</code></th><td>the registrar's database, and the passphrase of its signing key</td></tr>
               <tr><th scope="row"><code>LOG_LEVEL</code></th><td><code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code> or <code>ERROR</code></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">In a store, each is an item: <code>registrar</code>, <code>roots</code>, <code>join-key-&lt;kind&gt;</code>, <code>settings-&lt;kind&gt;</code>, <code>secrets-api</code>, <code>licence</code>, <code>relay</code> and <code>relay-key</code>.</p>
+        <p class="table-note">In a store, each is an item: <code>registrar</code>, <code>roots</code>, <code>join-key-&lt;kind&gt;</code>, <code>settings-&lt;kind&gt;</code>, <code>secrets-api</code>, <code>licence</code> and <code>relay</code>.</p>
       </div>
     </section>
 
@@ -199,6 +199,7 @@ decentai settings edge</pre>
             <tbody>
               <tr><th scope="row"><code>decentai status</code></th><td>the nodes on this machine, and every node the registrar knows</td></tr>
               <tr><th scope="row"><code>decentai upgrade &lt;image&gt;</code></th><td>every node on this machine, from a new version, one after another. Run <code>install.sh</code> with that <code>DECENTAI_VERSION</code> first: it loads the version's sandbox profile.</td></tr>
+              <tr><th scope="row"><code>decentai roots</code></th><td>the deployment's roots file, for a relay's operator: certificates, and no key</td></tr>
               <tr><th scope="row"><code>decentai licence show</code></th><td>your deployment's fingerprint, and its licence</td></tr>
               <tr><th scope="row"><code>decentai signing-certificate renew --keys &lt;file&gt;</code></th><td>once a year, with your roots' keys</td></tr>
               <tr><th scope="row"><code>decentai stop &lt;kind&gt;</code>, <code>restart</code>, <code>remove</code></th><td>a node of this machine: stopped letting its work end, started again, or taken off</td></tr>

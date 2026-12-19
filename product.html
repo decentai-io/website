@@ -237,10 +237,7 @@
         <p class="sub-note">A root user sets each way at which the deployment is reached from outside, what it passes on (the web app, apps only, webhooks, or providers sending members back) and who may come in by it.</p>
         <div class="grid">
           <article class="card"><h3>A domain of your own</h3><p>For a host that the internet reaches.</p></article>
-          <article class="card"><h3>A relay</h3><p>For a host behind a router or a firewall, which nothing outside can reach.</p></article>
-          <article class="card"><h3>Tailscale</h3><p>For the members of one Tailscale network, or the internet through it.</p></article>
-          <article class="card"><h3>Cloudflare</h3><p>For a host that only calls out, with Cloudflare in front.</p></article>
-          <article class="card"><h3>ngrok</h3><p>The same, with ngrok in front.</p></article>
+          <article class="card"><h3>A relay</h3><p>For a host behind a router or a firewall, which nothing outside can reach. The relay knows the deployment's nodes by their certificates, and reads none of the traffic.</p></article>
         </div>
       </div>
     </section>
