@@ -71,7 +71,7 @@ sudo decentai install --domain ai.example.com --email you@example.com</pre>
           <li><h3>Your roots' keys</h3><p>It asks for a passphrase, then shows the private keys of the deployment's two roots, encrypted under it. Copy them off the machine: they are deleted from it, and are on no machine of the deployment. You need them once a year, to renew the registrar's signing certificate.</p><p><strong>Run unattended</strong> (from a cloud's user data, a script or a pipeline, with <code>DECENTAI_ROOTS_PASSPHRASE</code>), the encrypted keys are written wherever its output goes, such as the machine's cloud-init log. Take them from there, delete that copy, and never keep the passphrase in the same place: not in that log, nor in the machine's user data.</p></li>
           <li><h3>Sign in</h3><p>Open your domain. The root user's first code was printed; with it, set a password. Then make an organization, add your users, and add a model connection.</p></li>
         </ol>
-        <p class="table-note">Without a licence, a deployment runs free: one node of each kind, 3 users, and no end. For more, send us the line <code>deployment</code> that <code>sudo decentai licence show</code> prints, and install the licence we send back with <code>sudo decentai licence install &lt;file&gt;</code>. It counts at once.</p>
+        <p class="table-note">Without a licence, a deployment runs free: one node of each kind, any number of users, and no end. For more nodes, send us the line <code>deployment</code> that <code>sudo decentai licence show</code> prints, and install the licence we send back with <code>sudo decentai licence install &lt;file&gt;</code>. It counts at once.</p>
       </div>
     </section>
 
@@ -137,7 +137,7 @@ decentai add sandbox --from aws:/decentai/prod</pre>
         <p class="table-note">Use <code>azure:my-vault/prod</code> or <code>gcp:my-project/prod</code> in the other clouds. The machine's private address and its zone are found from the cloud; runtimes prefer sandboxes in their own zone. A sandbox needs a virtual machine of its own: it can't run on Fargate or Cloud Run.</p>
         <h3 class="sub">Containers: ECS, Kubernetes</h3>
         <p>Runtimes, api nodes and edges also run as containers. The image, with this command, its port 8004 reachable by the other nodes:</p>
-        <pre class="code">ghcr.io/decentai-io/decentai:2.1.0   start runtime --from aws:/decentai/prod --address auto</pre>
+        <pre class="code">ghcr.io/decentai-io/decentai:2.2.0   start runtime --from aws:/decentai/prod --address auto</pre>
         <p class="table-note">On ECS, give the task the network mode <code>awsvpc</code> and a task role that may read the store. On Kubernetes, give the pod <code>POD_IP</code> from <code>status.podIP</code>, and an identity that may read the store (IRSA, Workload Identity). A node of a kind is drained when it is stopped: give a runtime 75 seconds, a sandbox 105.</p>
       </div>
     </section>

@@ -3,7 +3,7 @@
 # puts the `decentai` command on it:
 #
 #     curl -fsSL https://decentai.io/install.sh | sudo sh
-#     curl -fsSL https://decentai.io/install.sh | sudo DECENTAI_VERSION=2.1.0 sh
+#     curl -fsSL https://decentai.io/install.sh | sudo DECENTAI_VERSION=2.2.0 sh
 #
 # Then `decentai install …` makes a deployment on this host, or `decentai add <kind> --from …` adds a node of one.
 #
@@ -17,7 +17,7 @@
 # It can be run again: each step is done only where it isn't done yet, and the image is set to the version asked.
 set -eu
 
-VERSION=${DECENTAI_VERSION:-2.1.0}
+VERSION=${DECENTAI_VERSION:-2.2.0}
 IMAGE=${DECENTAI_IMAGE:-ghcr.io/decentai-io/decentai:$VERSION}
 
 say() { printf '%s\n' "$*"; }
@@ -78,7 +78,7 @@ TERMINAL=""
 [ -t 0 ] && [ -t 1 ] && TERMINAL=-t
 exec docker run --rm -i $TERMINAL --user 0 --network host \
   -v /var/run/docker.sock:/var/run/docker.sock -v /etc/decentai:/etc/decentai -v "$PWD":/here -w /here \
-  -e DECENTAI_IMAGE="$IMAGE" -e DECENTAI_APPARMOR="$(cat /etc/decentai/apparmor 2>/dev/null)" \
+  -e DECENTAI_HERE="$PWD" -e DECENTAI_IMAGE="$IMAGE" -e DECENTAI_APPARMOR="$(cat /etc/decentai/apparmor 2>/dev/null)" \
   ${DECENTAI_ADDRESS:+-e DECENTAI_ADDRESS} ${DECENTAI_ROOTS_PASSPHRASE:+-e DECENTAI_ROOTS_PASSPHRASE} \
   --entrypoint decentai "$IMAGE" "$@"
 COMMAND
