@@ -57,8 +57,7 @@
     <p>The app is a client for a DecentAI server: on the first screen, enter the server's address, as its administrator gave it to you (for example <code>api.example.com</code>), then your email and password. Accounts are made by each server's administrator, or, where a server lets anyone make an organization, with <em>Make an organization of your own</em> on the sign-in screen.</p>
     <ul>
       <li><strong>"Could not reach that server"</strong>: check the address, and that the phone can reach it. A server on your own computer, at <code>localhost</code>, is not reachable from the phone as <code>localhost</code>: that is the phone itself. Give the phone an address it can reach, such as a tunnel's https address.</li>
-      <li><strong>The desktop app connects, but signing in fails</strong>: the server must accept the desktop app's origins in its <code>CORS_ALLOW_ORIGINS</code> setting (<code>http://tauri.localhost</code> and <code>tauri://localhost</code>), which current servers do by default. Ask its administrator.</li>
-      <li><strong>Forgot your password</strong>: ask your server's administrator, who can reset it. Where the server sends email, its web client's sign-in page also offers <em>Forgot your password?</em> For DecentAI run by the desktop app on your own computer, use <em>Reset a password</em> in the app's own window.</li>
+      <li><strong>Forgot your password</strong>: ask your server's administrator, who can reset it. Where the server sends email, its web client's sign-in page also offers <em>Forgot your password?</em> For DecentAI run by the desktop app on your own computer, the person who set it up sends you a new code from DecentAI's <em>Users</em> page, shown to them once; set your password with it on the sign-in page.</li>
     </ul>
 
     <h2>Notifications</h2>
