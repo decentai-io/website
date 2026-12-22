@@ -137,7 +137,7 @@ decentai add sandbox --from aws:/decentai/prod</pre>
         <p class="table-note">Use <code>azure:my-vault/prod</code> or <code>gcp:my-project/prod</code> in the other clouds. The machine's private address and its zone are found from the cloud; runtimes prefer sandboxes in their own zone. A sandbox needs a virtual machine of its own: it can't run on Fargate or Cloud Run.</p>
         <h3 class="sub">Containers: ECS, Kubernetes</h3>
         <p>Runtimes, api nodes and edges also run as containers. The image, with this command, its port 8004 reachable by the other nodes:</p>
-        <pre class="code">ghcr.io/decentai-io/decentai:2.2.0   start runtime --from aws:/decentai/prod --address auto</pre>
+        <pre class="code">ghcr.io/decentai-io/decentai:2.3.0   start runtime --from aws:/decentai/prod --address auto</pre>
         <p class="table-note">On ECS, give the task the network mode <code>awsvpc</code> and a task role that may read the store. On Kubernetes, give the pod <code>POD_IP</code> from <code>status.podIP</code>, and an identity that may read the store (IRSA, Workload Identity). A node of a kind is drained when it is stopped: give a runtime 75 seconds, a sandbox 105.</p>
       </div>
     </section>
@@ -147,9 +147,9 @@ decentai add sandbox --from aws:/decentai/prod</pre>
         <div class="band__head">
           <span class="label">Behind a router</span>
           <h2 id="laptop-title">A laptop, or any machine nothing can reach.</h2>
-          <p>A node behind NAT is reached through a relay: a small server of yours with a public address. The relay knows a node by its certificate: its operator serves your deployment once, with the roots file that <code>decentai roots</code> prints, which holds no key. The node holds a tunnel to it; the relay passes each connection through, end to end, and reads none of it. Any node may be reached this way but the registrar; an edge is reached through a relay by a way in.</p>
+          <p>A node behind NAT is reached through a relay: a small server with a public address, yours or one you trust. The relay lets your deployment in by a pass that its operator issues: send them your roots, which <code>decentai roots</code> prints and which hold no key, and they give you back the pass, two certificates that hold no secret either. The relay keeps no list of anyone: it checks the pass and the node's certificate at each connection. The node holds a tunnel to it; the relay forwards each connection, end to end, and reads none of it. Any node may be reached this way but the registrar; an edge is reached through a relay by a way in, where you paste the same pass.</p>
         </div>
-        <pre class="code">sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi… --relay relay.example.com</pre>
+        <pre class="code">sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi… --relay-pass acme-pass.pem</pre>
         <p class="table-note">The relay is open source: <a href="https://github.com/decentai-io/decentai-relay">decentai-relay</a>, the image <code>ghcr.io/decentai-io/relay</code>. On Windows and macOS, run the commands in a Linux virtual machine, such as WSL 2.</p>
       </div>
     </section>
@@ -176,14 +176,14 @@ decentai settings edge</pre>
               <tr><th scope="row"><code>&lt;KIND&gt;_DIRECTORY</code></th><td>its directory, a volume: <code>/&lt;kind&gt;</code></td></tr>
               <tr><th scope="row"><code>&lt;KIND&gt;_SETTINGS</code></th><td>its settings file: <code>&lt;kind&gt;.toml</code> in its directory</td></tr>
               <tr><th scope="row"><code>&lt;KIND&gt;_PLACE</code></th><td>where it runs, such as <code>aws:eu-west-1:eu-west-1a</code>; found in a cloud</td></tr>
-              <tr><th scope="row"><code>&lt;KIND&gt;_RELAY</code></th><td>a relay the others reach it through</td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_RELAY_PASS</code></th><td>the pass of a relay the others reach it through</td></tr>
               <tr><th scope="row"><code>API_SECRETS</code></th><td>an api node's secrets file: its database, its encryption keys, its mail</td></tr>
               <tr><th scope="row"><code>REGISTRAR_DATABASE</code>, <code>REGISTRAR_PASSPHRASE</code></th><td>the registrar's database, and the passphrase of its signing key</td></tr>
               <tr><th scope="row"><code>LOG_LEVEL</code></th><td><code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code> or <code>ERROR</code></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">In a store, each is an item: <code>registrar</code>, <code>roots</code>, <code>join-key-&lt;kind&gt;</code>, <code>settings-&lt;kind&gt;</code>, <code>secrets-api</code>, <code>licence</code> and <code>relay</code>.</p>
+        <p class="table-note">In a store, each is an item: <code>registrar</code>, <code>roots</code>, <code>join-key-&lt;kind&gt;</code>, <code>settings-&lt;kind&gt;</code>, <code>secrets-api</code>, <code>licence</code> and <code>relay-pass</code>.</p>
       </div>
     </section>
 
@@ -200,7 +200,7 @@ decentai settings edge</pre>
             <tbody>
               <tr><th scope="row"><code>decentai status</code></th><td>the nodes on this machine, and every node the registrar knows</td></tr>
               <tr><th scope="row"><code>decentai upgrade &lt;image&gt;</code></th><td>every node on this machine, from a new version, one after another. Run <code>install.sh</code> with that <code>DECENTAI_VERSION</code> first: it loads the version's sandbox profile.</td></tr>
-              <tr><th scope="row"><code>decentai roots</code></th><td>the deployment's roots file, for a relay's operator: certificates, and no key</td></tr>
+              <tr><th scope="row"><code>decentai roots</code></th><td>the deployment's roots, which a relay's operator issues its pass from: certificates, and no key</td></tr>
               <tr><th scope="row"><code>decentai licence show</code></th><td>your deployment's fingerprint, and its licence</td></tr>
               <tr><th scope="row"><code>decentai signing-certificate renew --keys &lt;file&gt;</code></th><td>once a year, with your roots' keys</td></tr>
               <tr><th scope="row"><code>decentai stop &lt;kind&gt;</code>, <code>restart</code>, <code>remove</code></th><td>a node of this machine: stopped letting its work end, started again, or taken off</td></tr>
