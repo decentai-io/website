@@ -67,11 +67,12 @@
 sudo decentai install --domain ai.example.com --email you@example.com</pre>
         <ol class="steps">
           <li><h3>install.sh</h3><p>Installs Docker where there is none, fetches the image <code>ghcr.io/decentai-io/decentai</code>, loads the sandbox's AppArmor profile where the machine has AppArmor, and puts the command <code>decentai</code> on the machine.</p></li>
-          <li><h3>decentai install</h3><p>Makes the deployment's own two roots, a database, the registrar, an api node, a runtime, a sandbox and an edge, a root user for your email, and the way in at your domain, with a certificate from Let's Encrypt.</p></li>
-          <li><h3>Your roots' keys</h3><p>It asks for a passphrase, then shows the private keys of the deployment's two roots, encrypted under it. Copy them off the machine: they are deleted from it, and are on no machine of the deployment. You need them once a year, to renew the registrar's signing certificate.</p><p><strong>Run unattended</strong> (from a cloud's user data, a script or a pipeline, with <code>DECENTAI_ROOTS_PASSPHRASE</code>), the encrypted keys are written wherever its output goes, such as the machine's cloud-init log. Take them from there, delete that copy, and never keep the passphrase in the same place: not in that log, nor in the machine's user data.</p></li>
-          <li><h3>Sign in</h3><p>Open your domain. The root user's first code was printed; with it, set a password. Then make an organization, add your users, and add a model connection.</p></li>
+          <li><h3>decentai install</h3><p>Makes the deployment's own two roots, its databases, one node of each of the six kinds, the address at your domain, with a certificate from Let's Encrypt, and two people: a root user, who manages organizations and their users, and an operator, who manages the nodes. Both have your email at first.</p></li>
+          <li><h3>Your roots' keys</h3><p>It asks for a passphrase, then shows the private keys of the deployment's two roots, encrypted under it. Copy them off the machine: they are deleted from it, and are on no machine of the deployment. You need one once a year, to renew the deployment's signing certificate.</p><p><strong>Run unattended</strong> (from a cloud's user data, a script or a pipeline, with <code>DECENTAI_ROOTS_PASSPHRASE</code>), the encrypted keys are written wherever its output goes, such as the machine's cloud-init log. Take them from there, delete that copy, and never keep the passphrase in the same place: not in that log, nor in the machine's user data.</p></li>
+          <li><h3>Sign in</h3><p>Open your domain. Two codes were printed, one for the root user and one for the operator; with each, choose a password. Then create an organization, add your users, and add a model connection.</p></li>
         </ol>
-        <p class="table-note">Without a licence, a deployment runs free: one node of each kind, any number of users, and no end. For more nodes, send us the line <code>deployment</code> that <code>sudo decentai licence show</code> prints, and install the licence we send back with <code>sudo decentai licence install &lt;file&gt;</code>. It counts at once.</p>
+        <p class="table-note">Without a licence, a deployment runs free: 3 users, one api node, one runtime and one sandbox, and no end. Controllers, monitors and edges aren't counted. For more, open the operator's page <strong>Licence</strong>, send us the fingerprint it shows, and give the same page the licence we send back. It counts at once.</p>
+        <p class="table-note"><strong>Version 3 is a new deployment.</strong> A deployment of version 2 isn't upgraded to it: install version 3 on a machine that runs no version 2.</p>
       </div>
     </section>
 
@@ -80,14 +81,11 @@ sudo decentai install --domain ai.example.com --email you@example.com</pre>
         <div class="band__head">
           <span class="label">More machines</span>
           <h2 id="more-title">Add a machine with one line.</h2>
-          <p>On the machine of the registrar, make a join text: where the registrar is, the fingerprint of your roots, and a join key for each kind it lets in. It is secret, and lasts 90 days at most.</p>
+          <p>On the operator's page <strong>Join keys</strong>, create a join key for a kind of node. The page shows, once, what to run on the other machine. It is secret, and lets in nodes of that kind until its time is over.</p>
         </div>
-        <pre class="code">sudo decentai join-text --kinds runtime sandbox --days 30</pre>
-        <p>On the other machine:</p>
         <pre class="code">curl -fsSL https://decentai.io/install.sh | sudo sh
-sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi…
-sudo decentai add runtime --from decentai-join-1.eyJyZWdpc3RyYXIiOi…</pre>
-        <p class="table-note">Each node takes all it needs from the join text, at each start. The machine must reach the registrar's port 8004, and the others must reach its own: 8006 for a runtime, 8007 for a sandbox. Where nothing can reach it, see <a href="#laptop">a laptop</a>.</p>
+sudo decentai add sandbox --controller 10.0.1.5:8004 --roots 3f9c0a1b… --join-key join-sandbox-…</pre>
+        <p class="table-note">The node believes the controller only when its roots have the fingerprint in the command. The deployment's machines must reach each other on the ports of the nodes they run: 8004 for a controller, 8005 for an api node, 8006 for a runtime, 8007 for a sandbox, 8008 for an edge and 8009 for a monitor. A second runtime or sandbox needs a licence. Where nothing can reach it, see <a href="#laptop">a laptop</a>.</p>
         <p class="table-note">Across clouds or networks, say where the others reach each machine: <code>--address</code> with its public address, given to <code>decentai install</code> on the first machine and to <code>decentai add</code> on each other. Each machine's firewall then lets in the others' addresses, its own included, on the ports of the nodes it holds.</p>
       </div>
     </section>
@@ -112,12 +110,12 @@ sudo decentai add runtime --from decentai-join-1.eyJyZWdpc3RyYXIiOi…</pre>
         </div>
         <p>A few minutes after the recipe is done, open a shell on the machine, as its outputs say, and run the command they give:</p>
         <pre class="code">cd ~ &amp;&amp; sudo decentai install --domain ai.example.com --email you@example.com</pre>
-        <p class="table-note">The domain points at the machine first: the recipe's outputs give its address. Workers join by themselves within 5 minutes of the deployment being made; beyond the free licence's one node of each kind, they wait for a licence. What each recipe makes, asks and gives: <a href="https://github.com/decentai-io/decentai/tree/main/cloud">the recipes' guide</a>.</p>
+        <p class="table-note">The domain points at the machine first: the recipe's outputs give its address. Workers join by themselves within 5 minutes of the deployment being made; without a licence they wait, since the first machine runs the one runtime and the one sandbox that are free. What each recipe makes, asks and gives: <a href="https://github.com/decentai-io/decentai/tree/main/cloud">the recipes' guide</a>.</p>
         <h3 class="sub">Machines that start by themselves</h3>
-        <p>Without a recipe, for a scaling group, a cluster or a container service of your own: put the join text's parts in the cloud's secret store once. Each machine reads it with its own cloud identity: no key is ever given to DecentAI.</p>
-        <pre class="code">sudo decentai join-text --kinds runtime sandbox --into aws:/decentai/prod
-sudo decentai join-text --kinds runtime sandbox --into azure:my-vault/prod
-sudo decentai join-text --kinds runtime sandbox --into gcp:my-project/prod</pre>
+        <p>Without a recipe, for a scaling group, a cluster or a container service of your own: fill the cloud's secret store once, on the machine of a controller. Each machine reads it with its own cloud identity: no key is ever given to DecentAI.</p>
+        <pre class="code">sudo decentai fill aws:/decentai/prod --kinds runtime sandbox --days 90
+sudo decentai fill azure:my-vault/prod --kinds runtime sandbox --days 90
+sudo decentai fill gcp:my-project/prod --kinds runtime sandbox --days 90</pre>
         <div class="table-wrap">
           <table>
             <caption class="visually-hidden">What each cloud needs</caption>
@@ -134,11 +132,11 @@ sudo decentai join-text --kinds runtime sandbox --into gcp:my-project/prod</pre>
         <pre class="code">#!/bin/sh
 curl -fsSL https://decentai.io/install.sh | sh
 decentai add sandbox --from aws:/decentai/prod</pre>
-        <p class="table-note">Use <code>azure:my-vault/prod</code> or <code>gcp:my-project/prod</code> in the other clouds. The machine's private address and its zone are found from the cloud; runtimes prefer sandboxes in their own zone. A sandbox needs a virtual machine of its own: it can't run on Fargate or Cloud Run.</p>
+        <p class="table-note">Use <code>azure:my-vault/prod</code> or <code>gcp:my-project/prod</code> in the other clouds. The machine's private address is found from the cloud. Fill the store again before its join keys end: only a new machine needs one. A sandbox needs a virtual machine of its own: it can't run on Fargate or Cloud Run.</p>
         <h3 class="sub">Containers: ECS, Kubernetes</h3>
         <p>Runtimes, api nodes and edges also run as containers. The image, with this command, its port 8004 reachable by the other nodes:</p>
-        <pre class="code">ghcr.io/decentai-io/decentai:2.3.0   start runtime --from aws:/decentai/prod --address auto</pre>
-        <p class="table-note">On ECS, give the task the network mode <code>awsvpc</code> and a task role that may read the store. On Kubernetes, give the pod <code>POD_IP</code> from <code>status.podIP</code>, and an identity that may read the store (IRSA, Workload Identity). A node of a kind is drained when it is stopped: give a runtime 75 seconds, a sandbox 105.</p>
+        <pre class="code">ghcr.io/decentai-io/decentai:3.0.0   start runtime --from aws:/decentai/prod --address auto</pre>
+        <p class="table-note">On ECS, give the task the network mode <code>awsvpc</code> and a task role that may read the store. On Kubernetes, give the pod <code>POD_IP</code> from <code>status.podIP</code>, and an identity that may read the store (IRSA, Workload Identity). A node of a kind is drained when it is stopped: give a runtime and a sandbox 105 seconds, any other 30.</p>
       </div>
     </section>
 
@@ -147,9 +145,9 @@ decentai add sandbox --from aws:/decentai/prod</pre>
         <div class="band__head">
           <span class="label">Behind a router</span>
           <h2 id="laptop-title">A laptop, or any machine nothing can reach.</h2>
-          <p>A node behind NAT is reached through a relay: a small server with a public address, yours or one you trust. The relay lets your deployment in by a pass that its operator issues: send them your roots, which <code>decentai roots</code> prints and which hold no key, and they give you back the pass, two certificates that hold no secret either. The relay keeps no list of anyone: it checks the pass and the node's certificate at each connection. The node holds a tunnel to it; the relay forwards each connection, end to end, and reads none of it. Any node may be reached this way but the registrar; an edge is reached through a relay by a way in, where you paste the same pass.</p>
+          <p>A node behind NAT is reached through a relay: a small server with a public address, yours or one you trust. The relay lets your deployment in by a pass that its operator issues: send them your roots, which you copy on the operator's page <strong>Addresses</strong> and which hold no key, and they give you back the pass, two certificates that hold no secret either. The relay keeps no list of anyone: it checks the pass and the node's certificate at each connection. The node holds a tunnel to it; the relay forwards each connection, end to end, and reads none of it. An api node, a runtime and a sandbox may be reached this way. An edge is reached through a relay by an address, which you give the same pass.</p>
         </div>
-        <pre class="code">sudo decentai add sandbox --from decentai-join-1.eyJyZWdpc3RyYXIiOi… --relay-pass acme-pass.pem</pre>
+        <pre class="code">sudo decentai add sandbox --controller 203.0.113.10:8004 --roots 3f9c0a1b… --join-key join-sandbox-… --relay-pass acme-pass.pem</pre>
         <p class="table-note">The relay is open source: <a href="https://github.com/decentai-io/decentai-relay">decentai-relay</a>, the image <code>ghcr.io/decentai-io/relay</code>. On Windows and macOS, run the commands in a Linux virtual machine, such as WSL 2.</p>
       </div>
     </section>
@@ -158,32 +156,31 @@ decentai add sandbox --from aws:/decentai/prod</pre>
       <div class="band__inner">
         <div class="band__head">
           <span class="label">Every setting</span>
-          <h2 id="settings-title">What each kind of node reads.</h2>
-          <p><code>decentai install</code> and <code>decentai add</code> set all of it. To set any of it yourself, <code>decentai settings &lt;kind&gt;</code> prints every variable and every setting of a kind, each said at length, with its default.</p>
+          <h2 id="settings-title">A node's variables, and the deployment's settings.</h2>
+          <p>A node's <strong>variables</strong> are what differs from machine to machine, such as its address and its database: <code>decentai install</code> and <code>decentai add</code> set them, and <code>decentai config</code> shows and changes them. How the deployment behaves is its <strong>settings</strong>: the operator changes them on their page, and every node is given them.</p>
         </div>
-        <pre class="code">decentai settings registrar
-decentai settings api
-decentai settings runtime
-decentai settings sandbox
-decentai settings edge</pre>
+        <pre class="code">sudo decentai config runtime                                                  prints them, secrets among them
+sudo decentai config runtime RUNTIME_MODELS_PROXY=http://proxy.example:3128   sets one, and starts the node again
+sudo decentai config runtime RUNTIME_MODELS_PROXY=                            takes it out</pre>
         <div class="table-wrap">
           <table>
             <caption class="visually-hidden">The variables every kind reads</caption>
             <thead><tr><th scope="col">Variable</th><th scope="col">Is</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>&lt;KIND&gt;_REGISTRAR</code></th><td>the registrar's address, a host and a port. Not the registrar's own.</td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_CONTROLLER</code></th><td>where the controllers are, a host and a port. Not a controller's own.</td></tr>
               <tr><th scope="row"><code>&lt;KIND&gt;_ADDRESS</code></th><td>where the other nodes reach this one; <code>--address auto</code> finds it</td></tr>
               <tr><th scope="row"><code>&lt;KIND&gt;_DIRECTORY</code></th><td>its directory, a volume: <code>/&lt;kind&gt;</code></td></tr>
-              <tr><th scope="row"><code>&lt;KIND&gt;_SETTINGS</code></th><td>its settings file: <code>&lt;kind&gt;.toml</code> in its directory</td></tr>
-              <tr><th scope="row"><code>&lt;KIND&gt;_PLACE</code></th><td>where it runs, such as <code>aws:eu-west-1:eu-west-1a</code>; found in a cloud</td></tr>
-              <tr><th scope="row"><code>&lt;KIND&gt;_RELAY_PASS</code></th><td>the pass of a relay the others reach it through</td></tr>
-              <tr><th scope="row"><code>API_SECRETS</code></th><td>an api node's secrets file: its database, its encryption keys, its mail</td></tr>
-              <tr><th scope="row"><code>REGISTRAR_DATABASE</code>, <code>REGISTRAR_PASSPHRASE</code></th><td>the registrar's database, and the passphrase of its signing key</td></tr>
-              <tr><th scope="row"><code>LOG_LEVEL</code></th><td><code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code> or <code>ERROR</code></td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_PORT</code></th><td>the port it serves the other nodes on: 8004 in its container</td></tr>
+              <tr><th scope="row"><code>&lt;KIND&gt;_RELAY_PASS</code></th><td>the pass of a relay that the others reach it through: an api node's, a runtime's or a sandbox's</td></tr>
+              <tr><th scope="row"><code>CONTROLLER_DATABASE</code>, <code>MONITOR_DATABASE</code>, <code>API_DATABASE</code></th><td>the database of each kind that keeps one, a MongoDB server's address</td></tr>
+              <tr><th scope="row"><code>CONTROLLER_PASSPHRASE</code></th><td>the passphrase of the deployment's signing key</td></tr>
+              <tr><th scope="row"><code>API_ENCRYPTION_KEYS</code></th><td>the keys that secrets are encrypted with. They are not in the database: keep a copy.</td></tr>
+              <tr><th scope="row"><code>API_FILES</code>, <code>API_MAIL_SERVER</code></th><td>where files are kept, a directory or a bucket, and the server that sends mail</td></tr>
+              <tr><th scope="row"><code>MACHINE_TYPE</code></th><td>the machine's type, such as <code>m7i.large</code>, shown to the operator</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">In a store, each is an item: <code>registrar</code>, <code>roots</code>, <code>join-key-&lt;kind&gt;</code>, <code>settings-&lt;kind&gt;</code>, <code>secrets-api</code>, <code>licence</code> and <code>relay-pass</code>.</p>
+        <p class="table-note">A variable may be given as a file, by its name with <code>_FILE</code>. In a store, the items are <code>controller</code>, <code>roots</code>, <code>join-key-&lt;kind&gt;</code>, <code>config-&lt;kind&gt;</code> and <code>relay-pass</code>.</p>
       </div>
     </section>
 
@@ -198,13 +195,12 @@ decentai settings edge</pre>
             <caption class="visually-hidden">Commands on a host</caption>
             <thead><tr><th scope="col">Command</th><th scope="col">Does</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>decentai status</code></th><td>the nodes on this machine, and every node the registrar knows</td></tr>
+              <tr><th scope="row"><code>decentai config &lt;kind&gt;</code></th><td>a node's variables. Keep a copy of the api node's, <code>decentai config api</code>: the keys that secrets are encrypted with are in them.</td></tr>
               <tr><th scope="row"><code>decentai upgrade &lt;image&gt;</code></th><td>every node on this machine, from a new version, one after another. Run <code>install.sh</code> with that <code>DECENTAI_VERSION</code> first: it loads the version's sandbox profile.</td></tr>
-              <tr><th scope="row"><code>decentai roots</code></th><td>the deployment's roots, which a relay's operator issues its pass from: certificates, and no key</td></tr>
-              <tr><th scope="row"><code>decentai licence show</code></th><td>your deployment's fingerprint, and its licence</td></tr>
-              <tr><th scope="row"><code>decentai signing-certificate renew --keys &lt;file&gt;</code></th><td>once a year, with your roots' keys</td></tr>
-              <tr><th scope="row"><code>decentai stop &lt;kind&gt;</code>, <code>restart</code>, <code>remove</code></th><td>a node of this machine: stopped letting its work end, started again, or taken off</td></tr>
-              <tr><th scope="row"><code>decentai registrar node list</code></th><td>every node, where it is, its place, and when it was last heard of</td></tr>
+              <tr><th scope="row"><code>decentai fill &lt;store&gt; --kinds …</code></th><td>a cloud's secret store, or a directory, that machines start from by themselves</td></tr>
+              <tr><th scope="row"><code>decentai remove &lt;kind&gt;</code></th><td>a node taken off this machine, letting its work end. <code>decentai add &lt;kind&gt;</code> puts it back with all it kept; with <code>--forget</code>, that is deleted for good.</td></tr>
+              <tr><th scope="row"><code>docker logs</code>, <code>docker restart</code></th><td>a node is a container, such as <code>decentai-runtime</code></td></tr>
+              <tr><th scope="row">The operator's pages</th><td>all the rest, in the web app: the nodes, join keys, addresses, the licence, settings, metrics, events and logs, and once a year the signing certificate, renewed with a root's key</td></tr>
             </tbody>
           </table>
         </div>

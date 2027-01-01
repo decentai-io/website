@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Product · DecentAI</title>
-  <meta name="description" content="How DecentAI works: spaces and sessions, agents and their levels, trust and requests, who may do what, resources, the trail, and the five nodes of the engine.">
+  <meta name="description" content="How DecentAI works: spaces and sessions, agents and their levels, trust and requests, who may do what, what is kept, the trail, and the six kinds of node of the engine.">
   <link rel="canonical" href="https://decentai.io/product">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DecentAI">
   <meta property="og:title" content="Product · DecentAI">
-  <meta property="og:description" content="How DecentAI works: spaces and sessions, agents and their levels, trust and requests, who may do what, resources, the trail, and the five nodes of the engine.">
+  <meta property="og:description" content="How DecentAI works: spaces and sessions, agents and their levels, trust and requests, who may do what, what is kept, the trail, and the six kinds of node of the engine.">
   <meta property="og:url" content="https://decentai.io/product">
   <meta property="og:image" content="https://decentai.io/brand/decentai-og-1200x630.png">
   <meta name="color-scheme" content="light dark">
@@ -76,29 +76,29 @@
           <p>A <strong>space</strong> is where a team works with one assistant. A <strong>session</strong> is one piece of work in a space: you say what you need, and the assistant works on it with the space's agents. The sidebar is the same on every page of the web app.</p>
         </div>
         <figure class="figure">
-          <div class="app-drawing" role="img" aria-label="A drawing of the web app: the sidebar with the organization Acme and the space Sales, New session, Sessions, Requests, Memories, Schedules, Webhooks, the Resources group, the Activity group, Settings and Guide; beside it a session in which the Mail agent read a conversation and drafted three invitations, and three calls to send them wait for approval.">
+          <div class="app-drawing" role="img" aria-label="A drawing of the web app: the sidebar with the groups Work, Library, Agents and Organization; beside it a session in which the Mail agent read a conversation and drafted three invitations, and three calls to send them wait for approval.">
             <div class="app-drawing__side" aria-hidden="true">
               <div class="app-drawing__brand">DecentAI</div>
-              <div class="app-drawing__switch"><small>Acme</small><b>Sales</b></div>
-              <div class="app-drawing__new">New session</div>
+              <div class="app-drawing__group">Work</div>
+              <div class="app-drawing__item">Spaces</div>
               <div class="app-drawing__item is-on">Sessions</div>
               <div class="app-drawing__item">Requests</div>
-              <div class="app-drawing__item">Memories</div>
               <div class="app-drawing__item">Schedules</div>
               <div class="app-drawing__item">Webhooks</div>
-              <div class="app-drawing__group">Resources</div>
-              <div class="app-drawing__item">Agents</div>
+              <div class="app-drawing__group">Library</div>
               <div class="app-drawing__item">Files</div>
               <div class="app-drawing__item">Records</div>
               <div class="app-drawing__item">Secrets</div>
-              <div class="app-drawing__item">Model connections</div>
-              <div class="app-drawing__item">Speech</div>
-              <div class="app-drawing__item">Provider apps</div>
-              <div class="app-drawing__group">Activity</div>
+              <div class="app-drawing__item">Connections</div>
+              <div class="app-drawing__item">Memories</div>
+              <div class="app-drawing__group">Agents</div>
+              <div class="app-drawing__item">Installed agents</div>
+              <div class="app-drawing__item">Agent sources</div>
+              <div class="app-drawing__group">Organization</div>
+              <div class="app-drawing__item">Settings</div>
+              <div class="app-drawing__item">Members</div>
               <div class="app-drawing__item">Usage</div>
               <div class="app-drawing__item">Trail</div>
-              <div class="app-drawing__item app-drawing__item--apart">Settings</div>
-              <div class="app-drawing__item">Guide</div>
             </div>
             <div class="app-drawing__main" aria-hidden="true">
               <div class="app-drawing__title">Invite the customers</div>
@@ -110,7 +110,7 @@
               <div><span class="fake-btn fake-btn--on">Approve all</span> <span class="fake-btn">Refuse</span></div>
             </div>
           </div>
-          <figcaption>A drawing of the web app's layout, not a screenshot. The names are the Guide's own.</figcaption>
+          <figcaption>A drawing of the web app's layout, not a screenshot. The names are the web app's own.</figcaption>
         </figure>
 
         <h3 class="sub">A tree of sessions</h3>
@@ -129,7 +129,7 @@
 
         <h3 class="sub">What a space has</h3>
         <div class="grid">
-          <article class="card"><h3>Members</h3><p>The space's owners add members from the organization, take them off, and say what each may change. Every member sees the sessions and says things in them, unless the space's rules say otherwise.</p></article>
+          <article class="card"><h3>Members</h3><p>The space's owners add people from the organization, and give each a role. Everyone in a space sees everything in it; the role says what they may do.</p></article>
           <article class="card"><h3>Sessions</h3><p>Start one, follow it as it happens: what the assistant writes, each call to an agent, what an agent says it is doing, and an agent's screen when it shows one. Mark it done, stop it, or delete it.</p></article>
           <article class="card"><h3>Memories</h3><p>What the assistant should keep in mind in the space: facts, preferences, how things are done. You can add, change, pin and delete them.</p></article>
           <article class="card"><h3>Schedules</h3><p>Texts the space brings at a time, each into a session: every so often, at times written as a cron line, or once. A schedule can be paused.</p></article>
@@ -144,7 +144,7 @@
         <div class="band__head">
           <span class="label">Trust and requests</span>
           <h2 id="trust">Which calls happen without asking.</h2>
-          <p>Every function of an agent has a level. A space's trust compares with it. The organization sets trust for every space, a space may set its own, and so may one session.</p>
+          <p>Every function of an agent has a level. A space's trust compares with it. The organization sets the highest trust there may be, a space sets its own under it, and so may one session.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -161,7 +161,7 @@
         </div>
         <h3 class="sub">Requests</h3>
         <div class="grid grid--wide">
-          <article class="card"><h3>A question</h3><p>An agent asks for something: a choice, a file, a secret, some words. It is answered in its card. Any member of the space may answer; a question that makes a secret needs a member whose roles allow it.</p></article>
+          <article class="card"><h3>A question</h3><p>An agent asks for something: a choice, a file, a secret, some words. It is answered in its card. Whoever's role in the space allows answering may answer it.</p></article>
           <article class="card"><h3>A call to approve</h3><p>The space's trust doesn't let the call happen on its own. A member who may approve answers yes or no, call by call or all at once. A hundred calls of one function are one request, and a yes covers only the calls it named.</p></article>
           <article class="card"><h3>Who answers</h3><p>The first answer wins. If one member is away, another answers and the work goes on. What still waits is told again every 12 hours.</p></article>
         </div>
@@ -172,14 +172,14 @@
       <div class="band__inner">
         <div class="band__head">
           <span class="label">Who may do what</span>
-          <h2 id="access">Roles in the organization, rules in a space.</h2>
+          <h2 id="access">A role in the organization, and a role in each space.</h2>
         </div>
         <div class="grid grid--wide">
           <article class="card"><h3>Roles</h3><p>A role says which requests a member may make in the organization. Administrator may do everything; Member works in spaces. A root user makes other roles, and a refusal wins over an allowance.</p></article>
-          <article class="card"><h3>A space's access policy</h3><p>Space roles and rules say who in the space may do what, and to which things. A rule allows or denies; the rule on the narrowest thing and the narrowest subject decides. Every refusal names the rule that made it.</p></article>
-          <article class="card"><h3>Private sessions</h3><p>A session can be private: only the members let in see it and speak in it. The space's owners see its name, and who is let in, and not what is said.</p></article>
-          <article class="card"><h3>Locked rules</h3><p>An organization gives every new space a starting policy, and may lock rules that no space overrides, its owners included.</p></article>
-          <article class="card"><h3>The assistant acts for its people</h3><p>A session's assistant, and the agents it calls, never show a member what that member may not see, and never do for a member what that member may not do.</p></article>
+          <article class="card"><h3>Roles in a space</h3><p>Each person has one role in a space: Owner, Member, Viewer, or one the organization made. It says who starts sessions, who uses which agents and functions, and who approves which calls. Using and approving are apart: a clerk may draft a mail that somebody else must approve.</p></article>
+          <article class="card"><h3>Personal</h3><p>Everyone has a space of their own, where nobody else is. What they do there is seen by nobody else, an administrator included.</p></article>
+          <article class="card"><h3>You see your own spaces</h3><p>What is in a space is seen by the people in it, and by no one outside it. What only some should see is in a space of theirs.</p></article>
+          <article class="card"><h3>The assistant acts within a role</h3><p>A session works with the role of whoever started it. Nobody gets from an assistant what they may not do themselves.</p></article>
         </div>
       </div>
     </section>
@@ -187,9 +187,9 @@
     <section class="band band--alt" aria-labelledby="resources">
       <div class="band__inner">
         <div class="band__head">
-          <span class="label">Resources</span>
-          <h2 id="resources">Yours, and shared with your spaces.</h2>
-          <p>Each thing has its owners. An owner shares it with spaces, and may make others owners too. A connection or a source that has a key can share it so that an agent or a session uses the key without ever seeing it.</p>
+          <span class="label">What is kept</span>
+          <h2 id="resources">Everything is in a space.</h2>
+          <p>What you make is in your Personal, unless you choose another space. To share a thing is to put it in one more space, and nothing is shared by itself. Agents are the organization's: installed once, for every space.</p>
         </div>
         <div class="grid">
           <article class="card"><h3>Agents</h3><p>The agents installed, and what your sources offer. An agent's page shows its functions and their levels, the kinds of records and secrets it uses, its samples and its versions.</p></article>
@@ -198,7 +198,7 @@
           <article class="card"><h3>Secrets</h3><p>What an agent signs in with: values you fill in, never shown again, or an account you connect by signing in at the provider.</p></article>
           <article class="card"><h3>Model connections</h3><p>Where sessions' models are. Pick a provider and it fills in the rest; give its key; choose its models; check it.</p></article>
           <article class="card"><h3>Speech</h3><p>What turns a recording into words and words into a voice, so a member can speak into a session and hear what was written.</p></article>
-          <article class="card"><h3>Provider apps</h3><p>An app registered at a provider, such as Google, that lets members connect their accounts.</p></article>
+          <article class="card"><h3>OAuth apps</h3><p>An app registered at a provider, such as Google, that lets members connect their accounts.</p></article>
         </div>
       </div>
     </section>
@@ -221,21 +221,22 @@
       <div class="band__inner">
         <div class="band__head">
           <span class="label">The engine</span>
-          <h2 id="nodes">Five kinds of node, each doing one kind of work.</h2>
-          <p>A node is a program with an identity of its own, proven by a certificate that the deployment's registrar signs. Nodes talk only by messages, over TLS 1.3, and each side checks that the other's certificate leads to one of the deployment's two roots.</p>
+          <h2 id="nodes">Six kinds of node, each doing one kind of work.</h2>
+          <p>A node is a program with an identity of its own, proven by a certificate that the deployment's controller signs. Nodes talk only by messages, over TLS 1.3, and each side checks that the other's certificate leads to one of the deployment's two roots.</p>
         </div>
-        <p class="flow" aria-label="The path of a request: a browser, phone or program reaches a way in, then an edge, then an api node, then a runtime, then a sandbox">
-          <span>Browser, phone, program</span><span class="flow__arrow" aria-hidden="true">→</span><span>Way in</span><span class="flow__arrow" aria-hidden="true">→</span><span>Edge</span><span class="flow__arrow" aria-hidden="true">→</span><span>Api node</span><span class="flow__arrow" aria-hidden="true">→</span><span>Runtime</span><span class="flow__arrow" aria-hidden="true">→</span><span>Sandbox</span>
+        <p class="flow" aria-label="The path of a request: a browser, phone or program reaches an address, then an edge, then an api node, then a runtime, then a sandbox">
+          <span>Browser, phone, program</span><span class="flow__arrow" aria-hidden="true">→</span><span>Address</span><span class="flow__arrow" aria-hidden="true">→</span><span>Edge</span><span class="flow__arrow" aria-hidden="true">→</span><span>Api node</span><span class="flow__arrow" aria-hidden="true">→</span><span>Runtime</span><span class="flow__arrow" aria-hidden="true">→</span><span>Sandbox</span>
         </p>
         <div class="nodes">
-          <article class="node"><h3>registrar</h3><p>Keeps the register of nodes, signs their certificates, and tells nodes where the others are. A node it revokes is put out.</p></article>
-          <article class="node"><h3>api node</h3><p>Keeps everything that lasts, and is the only node a person reaches. It decides who may do what. It thinks nothing, and runs nothing.</p></article>
+          <article class="node"><h3>controller</h3><p>Decides for the deployment: lets each node in and signs its certificate, gives it its settings, and is where the operator manages everything. A node it revokes is put out.</p></article>
+          <article class="node"><h3>monitor</h3><p>Knows how the nodes are. Every node reports to it; it tells each of those it may talk to, and keeps their events and logs.</p></article>
+          <article class="node"><h3>api node</h3><p>Keeps everything that lasts, and is the only node that answers a user. It decides who may do what. It thinks nothing, and runs nothing.</p></article>
           <article class="node"><h3>runtime</h3><p>Does the work of a tree of sessions: talks to the models, decides every call, and is a run's only way out to the network. It keeps nothing.</p></article>
           <article class="node"><h3>sandbox</h3><p>Runs agents, each run in a jail of its own, with capped memory, CPU and processes, and no network unless its runtime gives it some.</p></article>
-          <article class="node"><h3>edge</h3><p>Runs the deployment's ways in, passes on what each exposes and refuses the rest, and serves the web app.</p></article>
+          <article class="node"><h3>edge</h3><p>The node that the outside reaches: runs the deployment's addresses, passes on what each allows and refuses the rest, and serves the web app.</p></article>
         </div>
-        <h3 class="sub">Ways in</h3>
-        <p class="sub-note">A root user sets each way at which the deployment is reached from outside, what it passes on (the web app, apps only, webhooks, or providers sending members back) and who may come in by it.</p>
+        <h3 class="sub">Addresses</h3>
+        <p class="sub-note">The operator sets each address at which the deployment is reached from outside, what it passes on (the web app, apps only, webhooks, or providers sending members back) and who may come in by it.</p>
         <div class="grid">
           <article class="card"><h3>A domain of your own</h3><p>For a host that the internet reaches.</p></article>
           <article class="card"><h3>A relay</h3><p>For a host behind a router or a firewall, which nothing outside can reach. The relay lets the deployment in by a pass that its operator issues, knows its nodes by their certificates, and reads none of the traffic.</p></article>

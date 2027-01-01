@@ -1,11 +1,11 @@
 #!/bin/sh
-# DecentAI's installer for a Linux host (docs/10-deployment/02-the-decentai-command.md). It prepares the host, and
+# DecentAI's installer for a Linux host (docs/11-deployment/02-the-decentai-command.md). It prepares the host, and
 # puts the `decentai` command on it:
 #
 #     curl -fsSL https://decentai.io/install.sh | sudo sh
-#     curl -fsSL https://decentai.io/install.sh | sudo DECENTAI_VERSION=2.3.0 sh
+#     curl -fsSL https://decentai.io/install.sh | sudo DECENTAI_VERSION=3.0.0 sh
 #
-# Then `decentai install …` makes a deployment on this host, or `decentai add <kind> --from …` adds a node of one.
+# Then `decentai install …` makes a deployment on this host, or `decentai add <kind> …` adds a node of one.
 #
 # What it does, and nothing more:
 #   1. Docker: installed from the distribution's own packages where there is none, and started.
@@ -17,7 +17,7 @@
 # It can be run again: each step is done only where it isn't done yet, and the image is set to the version asked.
 set -eu
 
-VERSION=${DECENTAI_VERSION:-2.3.0}
+VERSION=${DECENTAI_VERSION:-3.0.0}
 IMAGE=${DECENTAI_IMAGE:-ghcr.io/decentai-io/decentai:$VERSION}
 
 say() { printf '%s\n' "$*"; }
@@ -70,7 +70,7 @@ printf '%s\n' "$IMAGE" > /etc/decentai/image
 printf '%s\n' "$APPARMOR" > /etc/decentai/apparmor
 cat > /usr/local/bin/decentai <<'COMMAND'
 #!/bin/sh
-# decentai: DecentAI's command on this host (docs/10-deployment/02-the-decentai-command.md). It runs the same command
+# decentai: DecentAI's command on this host (docs/11-deployment/02-the-decentai-command.md). It runs the same command
 # in the image that /etc/decentai/image names, as root, with this host's Docker and network, and the directory it is
 # run from, so that a file it is given, or one it writes for you, is found there.
 IMAGE=$(cat /etc/decentai/image)
@@ -79,7 +79,7 @@ TERMINAL=""
 exec docker run --rm -i $TERMINAL --user 0 --network host \
   -v /var/run/docker.sock:/var/run/docker.sock -v /etc/decentai:/etc/decentai -v "$PWD":/here -w /here \
   -e DECENTAI_HERE="$PWD" -e DECENTAI_IMAGE="$IMAGE" -e DECENTAI_APPARMOR="$(cat /etc/decentai/apparmor 2>/dev/null)" \
-  ${DECENTAI_ADDRESS:+-e DECENTAI_ADDRESS} ${DECENTAI_ROOTS_PASSPHRASE:+-e DECENTAI_ROOTS_PASSPHRASE} \
+  ${DECENTAI_ROOTS_PASSPHRASE:+-e DECENTAI_ROOTS_PASSPHRASE} \
   --entrypoint decentai "$IMAGE" "$@"
 COMMAND
 chmod 755 /usr/local/bin/decentai
@@ -87,4 +87,4 @@ chmod 755 /usr/local/bin/decentai
 say ""
 say "DecentAI is ready on this host. Next:"
 say "   a new deployment here:     decentai install --domain <its domain> --email <your email>"
-say "   a node of one, here:       decentai add <kind> --from <a join text, or a store>"
+say "   a node of one, here:       what the operator's page Join keys shows, or decentai add <kind> --from <store>"
