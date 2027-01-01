@@ -50,6 +50,7 @@
         <p class="lead">One command puts DecentAI on a Linux machine. One more makes a whole deployment there, or adds a machine to one: in your own data centre, in AWS, Azure or Google Cloud, or on a laptop behind a home router.</p>
         <div class="actions">
           <a class="btn btn--primary btn--lg" href="#one-machine">On one machine</a>
+          <a class="btn btn--lg" href="#own-computer">On your computer</a>
           <a class="btn btn--lg" href="#clouds">In your cloud</a>
           <a class="btn btn--lg" href="#settings">Every setting</a>
         </div>
@@ -75,7 +76,20 @@ sudo decentai install --domain ai.example.com --email you@example.com</pre>
       </div>
     </section>
 
-    <section class="band" id="more-machines" aria-labelledby="more-title">
+    <section class="band" id="own-computer" aria-labelledby="own-title">
+      <div class="band__inner">
+        <div class="band__head">
+          <span class="label">Your own computer</span>
+          <h2 id="own-title">On a laptop, with no domain.</h2>
+          <p>Linux, Windows or macOS, with 8 GB of memory or more. It is reached at <code>http://localhost:4280</code>, from that computer alone.</p>
+        </div>
+        <pre class="code">curl -fsSL https://decentai.io/install.sh | sudo sh
+sudo decentai install --local-port 4280 --email you@example.com</pre>
+        <p class="table-note">That is Linux. On Windows and macOS it runs in Docker Desktop, and <a href="https://github.com/decentai-io/decentai/blob/main/local/README.md">the guide for one computer</a> has the commands, with the first sign-in, and how an assistant installs it for you.</p>
+      </div>
+    </section>
+
+    <section class="band band--alt" id="more-machines" aria-labelledby="more-title">
       <div class="band__inner">
         <div class="band__head">
           <span class="label">More machines</span>
@@ -89,7 +103,7 @@ sudo decentai add sandbox --controller 10.0.1.5:8004 --roots 3f9c0a1b… --join-
       </div>
     </section>
 
-    <section class="band band--alt" id="clouds" aria-labelledby="clouds-title">
+    <section class="band" id="clouds" aria-labelledby="clouds-title">
       <div class="band__inner">
         <div class="band__head">
           <span class="label">In a cloud</span>
@@ -139,7 +153,7 @@ decentai add sandbox --from aws:/decentai/prod</pre>
       </div>
     </section>
 
-    <section class="band" id="laptop" aria-labelledby="laptop-title">
+    <section class="band band--alt" id="laptop" aria-labelledby="laptop-title">
       <div class="band__inner">
         <div class="band__head">
           <span class="label">Behind a router</span>
@@ -151,7 +165,7 @@ decentai add sandbox --from aws:/decentai/prod</pre>
       </div>
     </section>
 
-    <section class="band band--alt" id="settings" aria-labelledby="settings-title">
+    <section class="band" id="settings" aria-labelledby="settings-title">
       <div class="band__inner">
         <div class="band__head">
           <span class="label">Every setting</span>
@@ -183,7 +197,7 @@ sudo decentai config runtime RUNTIME_MODELS_PROXY=                            ta
       </div>
     </section>
 
-    <section class="band" id="keeping" aria-labelledby="keeping-title">
+    <section class="band band--alt" id="keeping" aria-labelledby="keeping-title">
       <div class="band__inner">
         <div class="band__head">
           <span class="label">Keeping it</span>
